@@ -145,6 +145,10 @@ ROADMAP = [
 ]
 
 
+CAREER = [('표준 데이터 모델·마트 설계(단일 기준 데이터)', 'AWS 데이터 플랫폼 Bronze(ODS)·Silver(RAW)·Gold(SERV) 687개 테이블 모델링·운영, 미사용 원천 정리·Backfill 범위 축소. 해법 BU 6개 사업단 경영지표의 분류 체계·원천 테이블·컬럼·코드값 매핑과 상태별 집계 기준을 공통 데이터 구조로 문서화 (작업 계획부터 실무 전담)', '처리시간 31.25%·메모리 11.64%·S3 사용량 71.30% 절감', '표준 마트 6개(계약으로 타입 고정)·소비 마트 4개, 거래일·세션·환율·취소 규칙을 표준 마트에서 한 번만 정의'), ('지표 정의·지표 거버넌스(Semantic Layer)', '스터닝: 마케팅·영업·CS·프로덕트 요구를 받아 AARRR 기반 지표 정의서(Metric Dictionary)로 Metric·Dimension·집계 기준 표준화, 대시보드 활용 가이드·공유 세션 운영 (그로스 지표 초안부터 최종 데이터 정의까지 주도 90%, 프로덕트 팀장·기획자와 협의, 데이터 엔지니어 1명으로 실무 전담). 천재교과서: 현업과 합의한 영업 대상자 정의를 월 배치 쿼리로 코드화', '가입자 대비 결제 전환율 4%p·결제 건수 10% 개선 기여', 'metric view 4종·측정값 15개, 일 거래대금 정답 일치율 0%→100%'), ('데이터 품질·SLA 운영(DataOps)', 'Job Checker·ETL Validator 공통 검증, 테이블별 파일 수 로그, Grafana·Loki 실행 로그 대시보드와 실패 알림. 조인 결과 0건 문제의 라벨 정의·조인 쿼리 확인으로 근본 원인 규명', '조인 0건 근본 원인 규명·원천 이력 복원, 망분리 환경 담당 원천 테이블 약 1,500개 적재 실패 0건', '품질 게이트 장애 시나리오 탐지 1/8→8/8, 오염된 소비 마트 배포 7건→0건'), ('메타데이터·리니지·문서화', 'OpenMetadata로 Bronze·Silver·Gold 테이블과 Airflow DAG의 upstream·downstream 관계 시각화(GitLab 배포 변경 자동 반영), Glue Crawler·Data Catalog 스키마 등록 (리니지·메타데이터 모니터링 기획부터 실무 전담)', '원천 누락·변경 시 영향 범위를 카탈로그에서 바로 확인', '컬럼 리니지 변경 영향 분석 정밀도 13.8%→68.8%(재현율 100%), 컬럼·지표 설명 114/114'), ('파이프라인 자동화·대용량 처리', 'Spark on EKS·MWAA Airflow DAG 의존성·재실행 관리, Jenkins 수집 Job·GitLab CI/CD 배포. 10만 행 분할 조회·재시도·중단 지점 재개 공통 모듈, Jupyter Lab 크론잡 수집을 Jenkins 파이프라인으로 이관', 'Backfill 48→12개월 축소로 DAG Run 4→1시간, 병렬 처리 시간 약 1/3, 학습 분석 영역 S3 약 1.7TB 일·월 배치 운영', 'run_all.sh 한 번으로 데이터 생성→dbt 빌드·테스트→평가→문서 재현'), ('비개발 직군·AI가 쓰는 데이터 제공', '영업 AI 모델 5개 중 3개 담당: 고객·계약 마트 기반 학습·추론 데이터셋을 Athena 쿼리로 정의하고 월 배치 운영 쿼리로 표준화, feature drift를 KS 검정으로 진단해 특성 재선택, 고객별 순위·상위 1·3·5·10% 여부·SHAP 기여 변수를 CRM 영업 조직에 제공. 상담 메모 텍스트를 정규식으로 정형화해 영업 제외·재포함 기준 정의', '담당 모델 실제 추론 ROC-AUC 0.5 수준 → 중도해지·만료 후 구매 0.8, 재구매 0.95', 'metric view에 표시명·설명·동의어를 넣어 사람과 LLM이 같은 정의로 조회, 지표 카탈로그 자동 생성'), ('망분리·개인정보 보호 요건', '모든 데이터 수집 파이프라인을 망분리 환경에서 구축·운영: 개발·보안팀과 통신 경로·접속 계정 확보, 수집 컨테이너 개발·배포, 운영·버전 관리·트러블슈팅까지 전담.', '망분리 환경 담당 원천 테이블 약 1,500개 일·월 배치 수집 운영, 적재 실패 0건', '검색어 개인정보 패턴 유입 시 배포 차단, 금융거래정보 분류(meta.classification)')]
+CAREER_INTRO = '표준 마트·지표 정의·품질 운영·리니지·망분리 수집은 실무에서 구축·운영했고, Databricks metric view 형식의 Semantic Layer와 dbt 기반 품질 게이트·컬럼 리니지는 개인 프로젝트로 구현했습니다.'
+CAREER_NOTE = '실무: 천재교과서 AI데이터플랫폼팀(2023.06–현재), 스터닝 서비스팀(2022.05–2023.06). 실무 수치는 해당 업무 측정값입니다. 이전 경력(데이터사이언스 기술코치, 고객 데이터 분석, 데이터 기반 마케팅·콘텐츠)에서도 비개발 직군이 이해하고 쓰는 데이터를 만드는 일을 해 왔습니다.'
+
 def build_index(p1, p2, p3, doc, stats, cat):
     g = p2["summary"]
     s3 = p3["summary"]
@@ -165,7 +169,7 @@ def build_index(p1, p2, p3, doc, stats, cat):
       f'<div class="fig"><b>{pct(s3["table"]["precision"])} → {pct(s3["column"]["precision"])}</b><span>변경 영향 분석 정밀도(테이블 → 컬럼 리니지), 재현율 {pct(s3["column"]["recall"],0)}</span></div>'
       f'<div class="fig"><b>{doc["documented"]}/{doc["items"]}</b><span>컬럼·지표 설명 완비(문서화 게이트)</span></div>'
       '</div>')
-    a('<div class="nav"><a href="#bg">프로젝트 배경</a><a href="#kpi">목표 지표</a><a href="#arch">구조</a><a href="#p1">1. Semantic Layer</a>'
+    a('<div class="nav"><a href="#bg">프로젝트 배경</a><a href="#kpi">목표 지표</a><a href="#career">실무 경력</a><a href="#arch">구조</a><a href="#p1">1. Semantic Layer</a>'
       '<a href="#p2">2. 품질 게이트</a><a href="#p3">3. 리니지·문서화</a><a href="#tech">기술 선택 근거</a><a href="catalog.html">지표 카탈로그</a>'
       '<a href="dbt-docs.html">dbt 문서</a><a href="https://github.com/journey101/securities-semantic-data-platform">코드</a></div>')
     a('</div></section>')
@@ -203,6 +207,14 @@ def build_index(p1, p2, p3, doc, stats, cat):
     ]
     for r in rows:
         a(f'<tr><td>{esc(r[0])}</td><td>{esc(r[1])}</td><td>{esc(r[2])}</td><td class="num">{esc(r[3])}</td><td class="num"><b>{esc(r[4])}</b></td><td class="note">{esc(r[5])}</td></tr>')
+    a('</table></div></div></section>')
+
+    # 핵심 역량과 실무 경력
+    a('<section class="band" id="career" style="background:var(--zone)"><div class="wrap"><h2>핵심 역량과 실무 경력</h2>'
+      f'<p>{esc(CAREER_INTRO)}</p><p class="note">{esc(CAREER_NOTE)}</p>'
+      '<div class="scroll"><table><tr><th>역량</th><th>실무 경력</th><th>실무 성과</th><th>개인 프로젝트</th></tr>')
+    for jd, work, metric, proj in CAREER:
+        a(f'<tr><td><b>{esc(jd)}</b></td><td>{esc(work)}</td><td>{esc(metric)}</td><td>{esc(proj)}</td></tr>')
     a('</table></div></div></section>')
 
     # 구조
