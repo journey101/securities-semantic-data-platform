@@ -311,14 +311,9 @@ def build_index(p1, p2, p3, doc, stats, cat):
     # 직접 실행해 보기
     repo = "https://github.com/journey101/securities-semantic-data-platform.git"
     a('<section class="band" id="run"><div class="wrap"><h2>직접 실행해 보기</h2>'
-      '<p>Python만 있으면 됩니다. macOS·Linux는 <code>python</code> 대신 <code>python3</code>를 씁니다.</p>'
-      '<h3>1. 결과 화면 보기 (설치 없음)</h3>'
-      f'<pre>git clone {repo}\ncd securities-semantic-data-platform\npython serve.py</pre>'
-      '<p class="note">대시보드가 브라우저에서 자동으로 열립니다. 주소는 http://127.0.0.1:8000/ 이고, 포트가 사용 중이면 다음 빈 포트로 바뀝니다.</p>'
-      '<h3>2. 데이터 생성부터 지표 측정까지 재현 (약 4분)</h3>'
-      '<pre>python -m venv .venv\n.venv\\Scripts\\activate\npip install -r requirements.txt\npython run_all.py</pre>'
-      '<p class="note">macOS·Linux는 두 번째 줄을 <code>source .venv/bin/activate</code>로 바꿉니다.</p>'
-      '<p class="note">고정 시드로 생성하므로 이 페이지와 같은 지표가 다시 계산됩니다. 끝나면 <code>python serve.py</code>로 새로 만든 화면을 봅니다.</p>'
+      '<p>Python 3.11 이상만 있으면 됩니다. macOS·Linux는 <code>python</code> 대신 <code>python3</code>를 씁니다.</p>'
+      f'<pre>git clone {repo}\ncd securities-semantic-data-platform\npython run_all.py</pre>'
+      '<p class="note">패키지 설치부터 데이터 생성, 빌드, 평가까지 약 5분 걸리고, 고정 시드로 이 페이지와 같은 지표를 다시 계산한 뒤 결과 화면을 엽니다. 재현 없이 화면만 보려면 마지막 줄 대신 <code>python serve.py</code>를 실행합니다(설치 없음).</p>'
       '</div></section>')
 
     # 영향 분석 데이터

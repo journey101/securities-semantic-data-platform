@@ -214,81 +214,32 @@ GROUP BY ALL;
 
 ## 실행
 
-검토 목적에 따라 두 가지 방법이 있습니다. 결과 화면만 보려면 1번, 데이터 생성부터 지표 측정까지 직접 재현하려면 2번을 실행합니다.
-
-### 1. 대시보드·지표 카탈로그·dbt 문서 보기 (설치 없음)
-
-Python만 있으면 됩니다(패키지 설치 불필요). 실행하면 로컬 서버가 뜨고 대시보드가 브라우저에서 자동으로 열립니다.
-
-**Windows**
+Python 3.11 이상만 있으면 됩니다. macOS·Linux는 `python` 대신 `python3`를 씁니다.
 
 ```bash
 git clone https://github.com/journey101/securities-semantic-data-platform.git
 cd securities-semantic-data-platform
-python serve.py
-```
-
-**macOS·Linux**
-
-```bash
-git clone https://github.com/journey101/securities-semantic-data-platform.git
-cd securities-semantic-data-platform
-python3 serve.py
-```
-
-터미널에 출력되는 주소로 접속합니다. 8000 포트가 사용 중이면 다음 빈 포트(8001, 8002…)로 자동으로 바뀝니다.
-
-```
-증권 데이터 Semantic Layer 로컬 서버
-  대시보드      : http://127.0.0.1:8000/
-  지표 카탈로그 : http://127.0.0.1:8000/catalog.html
-  dbt 문서      : http://127.0.0.1:8000/dbt-docs.html
-  종료          : Ctrl + C
-```
-
-- 브라우저 자동 열기를 끄려면 `--no-browser`, 포트를 지정하려면 `--port 8080`
-- 서버 없이 `index.html`, `catalog.html` 파일을 브라우저로 직접 열어도 동작합니다.
-
-### 2. 파이프라인 재현
-
-**준비**: Python 3.11 이상(3.13에서 검증). 별도 데이터베이스·클라우드 계정·폰트 설치가 필요 없습니다(DuckDB는 pip 패키지로 함께 설치).
-
-**Windows (PowerShell·명령 프롬프트)**
-
-```bash
-cd securities-semantic-data-platform
-python -m venv .venv
-.venv\Scripts\activate
-pip install -r requirements.txt
 python run_all.py
 ```
 
-**macOS·Linux**
+패키지 설치부터 데이터 생성, 빌드, 평가까지 약 5분 걸리고, 끝나면 결과 화면이 브라우저에서 열립니다. 재현 없이 화면만 보려면 마지막 줄 대신 `python serve.py`를 실행합니다(설치 없음).
 
-```bash
-cd securities-semantic-data-platform
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-python3 run_all.py
-```
+<details>
+<summary>자세히 보기: 각 명령이 하는 일, 옵션, 결과물 위치</summary>
 
-**실행 단계와 소요 시간**
+**`python serve.py`**: 표준 라이브러리만 쓰는 로컬 서버를 `http://127.0.0.1:8000/`에 띄우고 대시보드를 브라우저로 엽니다. 지표 카탈로그(`/catalog.html`)와 dbt 문서(`/dbt-docs.html`) 주소도 함께 출력합니다. 포트가 사용 중이면 다음 빈 포트로 바뀝니다. 옵션: `--port 8080`, `--no-browser`.
 
-`run_all.py`는 시장 달력 생성 → 합성 원천 데이터 생성 → dbt build(모델·품질 검사) → dbt 문서 → 문서화 게이트·컬럼 리니지 → 지표 카탈로그 → 평가 3종 → 대시보드 생성 순서로 실행하고 단계별 진행 상황을 출력합니다. 2코어 환경 기준 전체 약 4분이 걸리며, 대부분은 장애 시나리오 9개와 원천 컬럼 변경 13개를 각각 다시 빌드하는 평가 단계입니다. 같은 시드(20261214)로 생성하므로 실행할 때마다 같은 지표가 나옵니다.
+**`python run_all.py`**: 처음 실행할 때 `.venv` 가상환경을 만들고 `requirements.txt`를 설치합니다. 그다음 시장 달력 생성 → 합성 원천 데이터 생성 → dbt build(모델·품질 검사) → dbt 문서 → 문서화 게이트·컬럼 리니지 → 지표 카탈로그 → 평가 3종 → 대시보드 생성까지 8단계를 실행하고, 끝나면 결과 화면을 엽니다. 실행 시간 대부분은 장애 시나리오 9개와 원천 컬럼 변경 13개를 각각 다시 빌드하는 평가 단계입니다. 같은 시드(20261214)로 생성하므로 이 저장소와 같은 지표가 나옵니다. 세부 로그는 `run_all.log`에 남습니다. 옵션: `--no-serve`(화면을 열지 않음).
 
-**결과물 위치**
-
-| 경로 | 내용 |
+| 결과물 | 내용 |
 |---|---|
-| `data/bronze/` | 합성 원천 데이터(Parquet, 거래일 파티션) |
-| `data/truth/` | 지표 정답값(평가 기준) |
+| `data/bronze/`, `data/truth/` | 합성 원천 데이터(Parquet, 거래일 파티션), 지표 정답값 |
 | `data/warehouse.duckdb` | staging·표준·소비 마트 |
 | `reports/kpi.json` | 프로젝트 목표 지표(기준선 vs 개선) |
 | `reports/p1_semantic_eval.json`, `p2_quality_gate.json`, `p3_lineage_eval.json` | 프로젝트 1·2·3 평가 결과 |
-| `index.html`, `catalog.html`, `dbt-docs.html` | 새로 생성된 대시보드·지표 카탈로그·dbt 문서 |
+| `index.html`, `catalog.html`, `dbt-docs.html` | 대시보드·지표 카탈로그·dbt 문서 |
 
-재현이 끝나면 `python serve.py`(macOS·Linux는 `python3 serve.py`)로 새로 만든 화면을 바로 볼 수 있습니다.
+</details>
 
 ## 코드 구성
 
