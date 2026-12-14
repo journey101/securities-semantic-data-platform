@@ -316,7 +316,8 @@ def build_index(p1, p2, p3, doc, stats, cat):
       f'<pre>git clone {repo}\ncd securities-semantic-data-platform\npython serve.py</pre>'
       '<p class="note">대시보드가 브라우저에서 자동으로 열립니다. 주소는 http://127.0.0.1:8000/ 이고, 포트가 사용 중이면 다음 빈 포트로 바뀝니다.</p>'
       '<h3>2. 데이터 생성부터 지표 측정까지 재현 (약 4분)</h3>'
-      '<pre>python -m venv .venv\n.venv\\Scripts\\activate        # macOS·Linux: source .venv/bin/activate\npip install -r requirements.txt\npython run_all.py</pre>'
+      '<pre>python -m venv .venv\n.venv\\Scripts\\activate\npip install -r requirements.txt\npython run_all.py</pre>'
+      '<p class="note">macOS·Linux는 두 번째 줄을 <code>source .venv/bin/activate</code>로 바꿉니다.</p>'
       '<p class="note">고정 시드로 생성하므로 이 페이지와 같은 지표가 다시 계산됩니다. 끝나면 <code>python serve.py</code>로 새로 만든 화면을 봅니다.</p>'
       '</div></section>')
 
