@@ -10,6 +10,7 @@ import json
 import os
 import shutil
 import subprocess
+import tempfile
 import sys
 from pathlib import Path
 
@@ -20,8 +21,8 @@ from lineage import build_lineage, impact, metric_impact, table_level_impact, tr
 
 ROOT = Path(__file__).resolve().parents[1]
 BRONZE = ROOT / "data" / "bronze"
-WORK = Path("/tmp/lineage_eval")
-DBT = Path(sys.executable).parent / "dbt"
+WORK = Path(tempfile.gettempdir()) / "securities_semantic_lineage_eval"
+DBT = shutil.which("dbt", path=str(Path(sys.executable).parent)) or shutil.which("dbt") or "dbt"
 
 
 def each_file(b: Path, table: str):

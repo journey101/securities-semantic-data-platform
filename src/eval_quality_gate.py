@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 import shutil
 import subprocess
+import tempfile
 import sys
 from pathlib import Path
 
@@ -18,8 +19,8 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 BRONZE = ROOT / "data" / "bronze"
-WORK = Path("/tmp/quality_scenarios")
-DBT = Path(sys.executable).parent / "dbt"
+WORK = Path(tempfile.gettempdir()) / "securities_semantic_quality_scenarios"
+DBT = shutil.which("dbt", path=str(Path(sys.executable).parent)) or shutil.which("dbt") or "dbt"
 DAY = "2026-11-27"
 NEXT = "2026-11-28"
 

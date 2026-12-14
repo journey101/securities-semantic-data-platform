@@ -49,7 +49,7 @@
 | **지표 정의·지표 거버넌스(Semantic Layer)** | 스터닝: 마케팅·영업·CS·프로덕트 요구를 받아 AARRR 기반 지표 정의서(Metric Dictionary)로 Metric·Dimension·집계 기준 표준화, 대시보드 활용 가이드·공유 세션 운영 (그로스 지표 초안부터 최종 데이터 정의까지 주도 90%, 프로덕트 팀장·기획자와 협의, 데이터 엔지니어 1명으로 실무 전담). 천재교과서: 현업과 합의한 영업 대상자 정의를 월 배치 쿼리로 코드화 | 가입자 대비 결제 전환율 4%p·결제 건수 10% 개선 기여 | metric view 4종·측정값 15개, 일 거래대금 정답 일치율 0%→100% |
 | **데이터 품질·SLA 운영(DataOps)** | Job Checker·ETL Validator 공통 검증, 테이블별 파일 수 로그, Grafana·Loki 실행 로그 대시보드와 실패 알림. 조인 결과 0건 문제의 라벨 정의·조인 쿼리 확인으로 근본 원인 규명 | 조인 0건 근본 원인 규명·원천 이력 복원, 망분리 환경 담당 원천 테이블 약 1,500개 적재 실패 0건 | 품질 게이트 장애 시나리오 탐지 1/8→8/8, 오염된 소비 마트 배포 7건→0건 |
 | **메타데이터·리니지·문서화** | OpenMetadata로 Bronze·Silver·Gold 테이블과 Airflow DAG의 upstream·downstream 관계 시각화(GitLab 배포 변경 자동 반영), Glue Crawler·Data Catalog 스키마 등록 (리니지·메타데이터 모니터링 기획부터 실무 전담) | 원천 누락·변경 시 영향 범위를 카탈로그에서 바로 확인 | 컬럼 리니지 변경 영향 분석 정밀도 13.8%→68.8%(재현율 100%), 컬럼·지표 설명 114/114 |
-| **파이프라인 자동화·대용량 처리** | Spark on EKS·MWAA Airflow DAG 의존성·재실행 관리, Jenkins 수집 Job·GitLab CI/CD 배포. 10만 행 분할 조회·재시도·중단 지점 재개 공통 모듈, Jupyter Lab 크론잡 수집을 Jenkins 파이프라인으로 이관 | Backfill 48→12개월 축소로 DAG Run 4→1시간, 병렬 처리 시간 약 1/3, 학습 분석 영역 S3 약 1.7TB 일·월 배치 운영 | run_all.sh 한 번으로 데이터 생성→dbt 빌드·테스트→평가→문서 재현 |
+| **파이프라인 자동화·대용량 처리** | Spark on EKS·MWAA Airflow DAG 의존성·재실행 관리, Jenkins 수집 Job·GitLab CI/CD 배포. 10만 행 분할 조회·재시도·중단 지점 재개 공통 모듈, Jupyter Lab 크론잡 수집을 Jenkins 파이프라인으로 이관 | Backfill 48→12개월 축소로 DAG Run 4→1시간, 병렬 처리 시간 약 1/3, 학습 분석 영역 S3 약 1.7TB 일·월 배치 운영 | run_all.py 한 번으로 데이터 생성→dbt 빌드·테스트→평가→문서 재현 |
 | **비개발 직군·AI가 쓰는 데이터 제공** | 영업 AI 모델 5개 중 3개 담당: 고객·계약 마트 기반 학습·추론 데이터셋을 Athena 쿼리로 정의하고 월 배치 운영 쿼리로 표준화, feature drift를 KS 검정으로 진단해 특성 재선택, 고객별 순위·상위 1·3·5·10% 여부·SHAP 기여 변수를 CRM 영업 조직에 제공. 상담 메모 텍스트를 정규식으로 정형화해 영업 제외·재포함 기준 정의 | 담당 모델 실제 추론 ROC-AUC 0.5 수준 → 중도해지·만료 후 구매 0.8, 재구매 0.95 | metric view에 표시명·설명·동의어를 넣어 사람과 LLM이 같은 정의로 조회, 지표 카탈로그 자동 생성 |
 | **망분리·개인정보 보호 요건** | 모든 데이터 수집 파이프라인을 망분리 환경에서 구축·운영: 개발·보안팀과 통신 경로·접속 계정 확보, 수집 컨테이너 개발·배포, 운영·버전 관리·트러블슈팅까지 전담. | 망분리 환경 담당 원천 테이블 약 1,500개 일·월 배치 수집 운영, 적재 실패 0건 | 검색어 개인정보 패턴 유입 시 배포 차단, 금융거래정보 분류(meta.classification) |
 
@@ -180,7 +180,7 @@ GROUP BY ALL;
 
 ## 기술 선택 근거
 
-**원칙**: 이 프로젝트는 Databricks에서 실행하지 않았고, 모든 구현과 검증은 로컬(dbt + DuckDB)에서 했습니다. 검토자가 계정 없이 `./run_all.sh` 한 번으로 같은 결과를 재현할 수 있어야 하고, 넥스트증권 운영 환경(Databricks)으로 옮길 때 모델과 지표 정의를 다시 쓰지 않아야 한다는 두 기준으로 기술을 골랐습니다. 오른쪽 열은 실행 검증 전의 전환 설계입니다.
+**원칙**: 이 프로젝트는 Databricks에서 실행하지 않았고, 모든 구현과 검증은 로컬(dbt + DuckDB)에서 했습니다. 검토자가 계정 없이 `python run_all.py` 한 번으로 같은 결과를 재현할 수 있어야 하고, 넥스트증권 운영 환경(Databricks)으로 옮길 때 모델과 지표 정의를 다시 쓰지 않아야 한다는 두 기준으로 기술을 골랐습니다. 오른쪽 열은 실행 검증 전의 전환 설계입니다.
 
 | 구성 요소 | 선택 | 선택 근거 | Databricks 전환 설계(미실행) |
 |---|---|---|---|
@@ -214,11 +214,81 @@ GROUP BY ALL;
 
 ## 실행
 
+검토 목적에 따라 두 가지 방법이 있습니다. 결과 화면만 보려면 1번, 데이터 생성부터 지표 측정까지 직접 재현하려면 2번을 실행합니다.
+
+### 1. 대시보드·지표 카탈로그·dbt 문서 보기 (설치 없음)
+
+Python만 있으면 됩니다(패키지 설치 불필요). 실행하면 로컬 서버가 뜨고 대시보드가 브라우저에서 자동으로 열립니다.
+
+**Windows**
+
 ```bash
-python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-./run_all.sh          # 약 5분: 데이터 생성 → dbt build → 평가 3종 → 페이지 생성
+git clone https://github.com/journey101/securities-semantic-data-platform.git
+cd securities-semantic-data-platform
+python serve.py
 ```
+
+**macOS·Linux**
+
+```bash
+git clone https://github.com/journey101/securities-semantic-data-platform.git
+cd securities-semantic-data-platform
+python3 serve.py
+```
+
+터미널에 출력되는 주소로 접속합니다. 8000 포트가 사용 중이면 다음 빈 포트(8001, 8002…)로 자동으로 바뀝니다.
+
+```
+증권 데이터 Semantic Layer 로컬 서버
+  대시보드      : http://127.0.0.1:8000/
+  지표 카탈로그 : http://127.0.0.1:8000/catalog.html
+  dbt 문서      : http://127.0.0.1:8000/dbt-docs.html
+  종료          : Ctrl + C
+```
+
+- 브라우저 자동 열기를 끄려면 `--no-browser`, 포트를 지정하려면 `--port 8080`
+- 서버 없이 `index.html`, `catalog.html` 파일을 브라우저로 직접 열어도 동작합니다.
+
+### 2. 파이프라인 재현
+
+**준비**: Python 3.11 이상(3.13에서 검증). 별도 데이터베이스·클라우드 계정·폰트 설치가 필요 없습니다(DuckDB는 pip 패키지로 함께 설치).
+
+**Windows (PowerShell·명령 프롬프트)**
+
+```bash
+cd securities-semantic-data-platform
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+python run_all.py
+```
+
+**macOS·Linux**
+
+```bash
+cd securities-semantic-data-platform
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python3 run_all.py
+```
+
+**실행 단계와 소요 시간**
+
+`run_all.py`는 시장 달력 생성 → 합성 원천 데이터 생성 → dbt build(모델·품질 검사) → dbt 문서 → 문서화 게이트·컬럼 리니지 → 지표 카탈로그 → 평가 3종 → 대시보드 생성 순서로 실행하고 단계별 진행 상황을 출력합니다. 2코어 환경 기준 전체 약 4분이 걸리며, 대부분은 장애 시나리오 9개와 원천 컬럼 변경 13개를 각각 다시 빌드하는 평가 단계입니다. 같은 시드(20261214)로 생성하므로 실행할 때마다 같은 지표가 나옵니다.
+
+**결과물 위치**
+
+| 경로 | 내용 |
+|---|---|
+| `data/bronze/` | 합성 원천 데이터(Parquet, 거래일 파티션) |
+| `data/truth/` | 지표 정답값(평가 기준) |
+| `data/warehouse.duckdb` | staging·표준·소비 마트 |
+| `reports/kpi.json` | 프로젝트 목표 지표(기준선 vs 개선) |
+| `reports/p1_semantic_eval.json`, `p2_quality_gate.json`, `p3_lineage_eval.json` | 프로젝트 1·2·3 평가 결과 |
+| `index.html`, `catalog.html`, `dbt-docs.html` | 새로 생성된 대시보드·지표 카탈로그·dbt 문서 |
+
+재현이 끝나면 `python serve.py`(macOS·Linux는 `python3 serve.py`)로 새로 만든 화면을 바로 볼 수 있습니다.
 
 ## 코드 구성
 
@@ -234,3 +304,4 @@ pip install -r requirements.txt
 | `src/eval_semantic.py`, `eval_quality_gate.py`, `eval_lineage.py` | 프로젝트 1·2·3 평가 |
 | `src/lineage.py`, `build_catalog.py`, `check_docs.py` | 컬럼 리니지, 지표 카탈로그, 문서화 게이트 |
 | `reports/` | 평가 결과(JSON), 리니지 |
+| `run_all.py`, `serve.py` | 전체 재현 실행, 결과 화면 로컬 서버(표준 라이브러리만 사용) |
