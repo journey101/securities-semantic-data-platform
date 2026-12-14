@@ -12,7 +12,7 @@
 
 | 공개 자료 | 내용 | 데이터 과제 | 프로젝트 |
 |---|---|---|---|
-| [넥스트증권 테크본부 소개](https://nextsecurities.career.greetinghr.com/ko/art1ex7) | 데이터 레이크하우스 기반 데이터 인텔리전스 플랫폼, 텍스트 질문을 SQL·리포트로 바꾸는 대화형 인터페이스, 셀프서비스 BI, 비개발 직군(리서치·리스크·컴플라이언스·CS·운영)의 직접 활용. Databricks 사용 | 사람과 LLM이 같은 정의로 조회하는 지표 정의와 문서화 | 1, 3 |
+| [넥스트증권 테크본부 소개](https://nextsecurities.career.greetinghr.com/ko/art1ex7) | 데이터 레이크하우스 기반 데이터 인텔리전스 플랫폼, 텍스트 질문을 SQL·리포트로 바꾸는 대화형 인터페이스, 셀프서비스 BI, 비개발 직군(리서치·리스크·컴플라이언스·CS·운영)의 직접 활용. (넥스트증권 플랫폼 기술은 Databricks 레이크하우스, DAE 채용 공고 기준) | 사람과 LLM이 같은 정의로 조회하는 지표 정의와 문서화 | 1, 3 |
 | [뉴스핌, 2026.07](https://www.newspim.com/news/view/20260720000455) | AI 데이터플랫폼팀·서비스플랫폼팀을 통합한 AI 데이터본부 신설, 차세대 MTS 준비 | 분석·서빙 양쪽에서 쓰는 표준 마트 | 1 |
 | [뉴데일리, 2026.10](https://biz.newdaily.co.kr/site/data/html/2026/10/22/2026102200055.html) | 미국주식 오픈API(시세·계좌·거래내역·주문) 우선 공개, AI가 시장 데이터·기업 정보·뉴스를 해석하는 콘텐츠, 콘텐츠 신뢰·안전 조직 | 미국주식 거래일·서머타임·환율 기준 통일, 행동 로그 품질 관리 | 1, 2 |
 | [CEO스코어데일리, 2026.09](https://www.ceoscoredaily.com/page/view/2026091415472676914) | KRX 애프터마켓(16~20시) 도입, 넥스트레이드 애프터마켓 15:40 개장, SOR로 거래소 간 주문 배분 | 거래소·세션이 늘어난 체결 데이터의 세션 기준 정보 관리와 변경 탐지 | 1, 2 |
@@ -155,9 +155,9 @@ GROUP BY ALL;
 
 ## 기술 선택 근거
 
-**원칙**: 검토자가 저장소를 받아 `./run_all.sh` 한 번으로 같은 결과를 재현할 수 있어야 하고, 운영 환경(Databricks)으로 옮길 때 모델과 지표 정의를 다시 쓰지 않아야 합니다.
+**원칙**: 이 프로젝트는 Databricks에서 실행하지 않았고, 모든 구현과 검증은 로컬(dbt + DuckDB)에서 했습니다. 검토자가 계정 없이 `./run_all.sh` 한 번으로 같은 결과를 재현할 수 있어야 하고, 넥스트증권 운영 환경(Databricks)으로 옮길 때 모델과 지표 정의를 다시 쓰지 않아야 한다는 두 기준으로 기술을 골랐습니다. 오른쪽 열은 실행 검증 전의 전환 설계입니다.
 
-| 구성 요소 | 선택 | 선택 근거 | Databricks 운영 전환 |
+| 구성 요소 | 선택 | 선택 근거 | Databricks 전환 설계(미실행) |
 |---|---|---|---|
 | 변환·모델링 | dbt-core + dbt-duckdb | 모델·테스트·문서·리니지를 한 저장소에서 버전 관리. 계약(contract)으로 표준 마트 컬럼 타입 고정 | [dbt-databricks](https://docs.getdbt.com/docs/core/connect-data-platform/databricks-setup) 어댑터로 같은 모델 실행. 함수 차이는 `adapter.dispatch` 매크로로 분리(`dbt/macros/cross_db.sql`) |
 | Semantic Layer | [Unity Catalog metric view](https://docs.databricks.com/aws/en/uc-semantics/metric-views/) YAML(사양 1.1) + 로컬 컴파일러 | Databricks의 지표 정의 형식. `display_name`·`comment`·`synonyms` 등 에이전트 메타데이터를 Genie·AI/BI 대시보드가 읽음 | `semantic/ddl/*.sql` 실행 후 `MEASURE()`로 조회 |
