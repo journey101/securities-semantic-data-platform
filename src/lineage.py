@@ -125,6 +125,7 @@ def build_lineage():
     man, rel2key, schema, nodes = load_graph()
     sch = schema_dict(schema)
     direct: dict[str, set[str]] = {}
+    value_direct: dict[str, set[str]] = {}  # 값이 흘러가는 경로(투영·조회 값)만
     model_inputs = {}
     for key, n in nodes.items():
         sql = normalize_sql(n["compiled_code"], rel2key)
@@ -142,6 +143,8 @@ def build_lineage():
                 elif any(d.startswith(tkey + ".") for d in pdeps):
                     extra |= cols
             direct[f"{key}.{col}"] = pdeps | rdeps | extra
+            value_direct[f"{key}.{col}"] = pdeps
+    build_lineage.value_direct = value_direct
     return direct, model_inputs, schema
 
 

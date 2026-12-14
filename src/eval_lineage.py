@@ -99,7 +99,8 @@ def main():
     shutil.copytree(BRONZE, clean_dir / "bronze")
     base = fingerprints(build(clean_dir / "bronze", clean_dir), tables)
     rows = []
-    agg = {"table": [0, 0, 0], "column": [0, 0, 0]}  # tp, predicted, truth
+    agg = {"table": [0, 0, 0], "column": [0, 0, 0], "value_path": [0, 0, 0], "row_path": [0, 0, 0]}  # tp, predicted, truth
+    vclosure = transitive(build_lineage.value_direct)
     for src_col, table, fn in CHANGES:
         d = WORK / src_col.split(".", 1)[1].replace(".", "__")
         shutil.copytree(BRONZE, d / "bronze")
@@ -108,14 +109,19 @@ def main():
         truth = {k for k in base if fp.get(k) != base[k]}
         col_pred = set(impact(src_col, closure)) & set(base)
         tbl_pred = set(table_level_impact(f"bronze.{table}", model_inputs, schema)) & set(base)
+        val_pred = set(impact(src_col, vclosure)) & col_pred
+        row_pred = col_pred - val_pred
         r = dict(source_column=src_col, changed_columns=len(truth),
                  table_level=prf(tbl_pred, truth), column_level=prf(col_pred, truth),
+                 value_path=prf(val_pred, truth), row_path=prf(row_pred, truth),
+                 truth=sorted(truth), row_path_false_positive=sorted(row_pred - truth),
+                 value_path_false_positive=sorted(val_pred - truth),
                  missed=sorted(truth - col_pred), metrics=metric_impact(sorted(col_pred)))
         rows.append(r)
-        for k, pred in (("table", tbl_pred), ("column", col_pred)):
+        for k, pred in (("table", tbl_pred), ("column", col_pred), ("value_path", val_pred), ("row_path", row_pred)):
             agg[k][0] += len(pred & truth); agg[k][1] += len(pred); agg[k][2] += len(truth)
         print(json.dumps({k: r[k] for k in ("source_column", "changed_columns", "table_level", "column_level", "missed")}, ensure_ascii=False))
-    summary = {k: dict(precision=round(v[0] / v[1], 4), recall=round(v[0] / v[2], 4), predicted=v[1], truth=v[2])
+    summary = {k: dict(precision=round(v[0] / v[1], 4) if v[1] else None, recall=round(v[0] / v[2], 4), predicted=v[1], truth=v[2], true_positive=v[0])
                for k, v in agg.items()}
     out = dict(summary=summary, changes=rows)
     (ROOT / "reports" / "p3_lineage_eval.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))

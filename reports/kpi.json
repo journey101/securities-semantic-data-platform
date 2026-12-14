@@ -127,13 +127,29 @@
    "precision": 0.138,
    "recall": 1.0,
    "predicted": 558,
-   "truth": 77
+   "truth": 77,
+   "true_positive": 77
   },
   "column": {
    "precision": 0.6875,
    "recall": 1.0,
    "predicted": 112,
-   "truth": 77
+   "truth": 77,
+   "true_positive": 77
+  },
+  "value_path": {
+   "precision": 0.9474,
+   "recall": 0.4675,
+   "predicted": 38,
+   "truth": 77,
+   "true_positive": 36
+  },
+  "row_path": {
+   "precision": 0.5541,
+   "recall": 0.5325,
+   "predicted": 74,
+   "truth": 77,
+   "true_positive": 41
   }
  },
  "docs": {

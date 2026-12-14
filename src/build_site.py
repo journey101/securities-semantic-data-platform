@@ -135,7 +135,9 @@ PRIVACY = [
 ]
 
 ROADMAP = [
-    ("준실시간 마트", "체결·앱 이벤트를 Structured Streaming(Lakeflow) 증분 처리로 전환, 시간 마트의 지연 도착 재처리 범위(48시간)를 워터마크로 관리"),
+    ("준실시간 마트", "체결·앱 이벤트를 Structured Streaming(Lakeflow) 증분 처리로 전환. 정정·취소 체결은 원 체결번호(exec_no) 기준 MERGE로 반영하고, 스트리밍 상태는 48시간 워터마크까지만 유지해 상태 저장 비용을 제한. 워터마크를 넘긴 지연 도착분은 T+1 일 배치 대사로 확정값을 보정"),
+    ("대용량 처리", "장중 체결·MTS 로그 증가에 대비해 Delta 테이블을 거래일 파티션과 종목·고객 Liquid Clustering으로 구성하고, 대형주·지수 ETF 쏠림(skew)은 AQE skew join과 키 분산(salting)으로 처리. dbt incremental(merge) 모델로 당일·지연 도착 구간만 재처리"),
+    ("조건부 영향 판정", "행 조건 경로로 나온 영향 후보는 변경 전후 값을 WHERE·JOIN 조건에 대입해 행 포함 여부가 실제로 바뀌는지, GROUP BY 키는 그룹이 생기거나 사라지는지 데이터로 확인해 검토 대상을 확정 영향만으로 축소"),
     ("투자정보 도메인", "종목 마스터·분류체계·식별자(ISIN·FIGI)를 참조하는 공시·재무·뉴스 마트, 기업 이벤트(액면분할·티커 변경) 이력 반영"),
     ("데이터 계약", "원천 팀과 스키마·코드값·적재 시각을 계약(YAML)으로 합의하고 변경 시 CI에서 영향 컬럼·지표를 자동 코멘트"),
     ("시세 라이선스", "시세·지수 데이터를 추가할 때 계약 범위(내부 이용·가입자 제공·비조회형 이용)를 태그로 관리하고 서비스 마트 노출 여부를 게이트로 검사"),
@@ -265,6 +267,12 @@ def build_index(p1, p2, p3, doc, stats, cat):
           f'<td class="num">{r["table_level"]["predicted"]} ({pct(r["table_level"]["precision"],0)})</td>'
           f'<td class="num">{r["column_level"]["predicted"]} ({pct(r["column_level"]["precision"],0)})</td><td>{esc(", ".join(m.split(".")[1] for m in r["metrics"]) or "-")}</td></tr>')
     a('</table></div>')
+    vp, rp = s3["value_path"], s3["row_path"]
+    a('<h3>판단 근거별 정밀도</h3><div class="scroll"><table><tr><th>영향 판단 경로</th><th class="num">영향 후보 컬럼</th><th class="num">실제 영향</th><th class="num">정밀도</th><th>해석</th></tr>'
+      f'<tr><td>값 경로(SELECT 투영)</td><td class="num">{vp["predicted"]}</td><td class="num">{vp["true_positive"]}</td><td class="num">{pct(vp["precision"])}</td><td>원천 값이 계산식을 거쳐 그대로 흘러가는 컬럼. 확정 영향으로 우선 검토</td></tr>'
+      f'<tr><td>행 조건 경로(WHERE·JOIN·GROUP BY)</td><td class="num">{rp["predicted"]}</td><td class="num">{rp["true_positive"]}</td><td class="num">{pct(rp["precision"])}</td><td>바뀐 값이 조건 판정을 바꿀 때만 영향이 생기는 조건부 영향</td></tr></table></div>'
+      '<p class="note">행 조건 경로에서 실제 값이 바뀌지 않은 컬럼은 변경 값이 조건의 경계를 넘지 않은 경우입니다. 예를 들어 <code>exec_tm</code>의 분 단위를 바꿔도 세션·거래일 경계를 넘지 않으면 체결 행 구성이 같아서 <code>fct_execution</code>의 가격·수량 같은 컬럼은 변하지 않습니다. '
+      '<code>cust_tp_cd</code>로 내부 계정이 늘어도 해당 고객 행만 빠지므로 거래일·거래소 같은 그룹 키는 그룹 전체가 사라질 때만 바뀝니다. 그래서 리니지 결과를 확정 영향과 조건부 영향 두 단계로 나눠 검토 순서를 정합니다.</p>')
     a('<h3>영향 분석 조회</h3><p>원천 컬럼을 고르면 영향받는 표준·소비 마트 컬럼과 지표를 보여줍니다.</p>'
       '<select id="srcSel" aria-label="원천 컬럼 선택"></select><div id="impact" class="card"></div>')
     a(f'<p class="note">문서화 게이트: 컬럼·지표 설명 {doc["documented"]}/{doc["items"]}. 지표 정의·동의어·원천 컬럼은 <a href="catalog.html">지표 카탈로그</a>, 모델·테스트는 <a href="dbt-docs.html">dbt 문서</a>. 평가 코드: src/eval_lineage.py</p></div></section>')
