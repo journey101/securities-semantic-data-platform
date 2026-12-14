@@ -1,0 +1,128 @@
+{
+ "summary": {
+  "incidents": 8,
+  "baseline_detected": 1,
+  "gate_detected": 8,
+  "baseline_published_bad": 7,
+  "gate_published_bad": 0,
+  "clean_false_alarm": 0,
+  "clean_tests": "43/43"
+ },
+ "scenarios": [
+  {
+   "scenario": "clean",
+   "label": "정상 배치(오탐 확인)",
+   "dimension": "-",
+   "baseline_detected": false,
+   "gate_detected": false,
+   "failed_checks": [],
+   "published": true,
+   "tests_total": 43,
+   "tests_passed": 43
+  },
+  {
+   "scenario": "us_late",
+   "label": "미국 체결 일부 적재 지연(KST 자정 이후분)",
+   "dimension": "적시성",
+   "baseline_detected": false,
+   "gate_detected": true,
+   "failed_checks": [
+    "assert_execution_freshness"
+   ],
+   "published": false,
+   "tests_total": 43,
+   "tests_passed": 31
+  },
+  {
+   "scenario": "duplicate",
+   "label": "체결 파티션 중복 적재",
+   "dimension": "유일성",
+   "baseline_detected": false,
+   "gate_detected": true,
+   "failed_checks": [
+    "unique_stg_executions_exec_id"
+   ],
+   "published": false,
+   "tests_total": 43,
+   "tests_passed": 31
+  },
+  {
+   "scenario": "schema_change",
+   "label": "원천 컬럼명 변경(exec_prc)",
+   "dimension": "완전성·스키마",
+   "baseline_detected": false,
+   "gate_detected": true,
+   "failed_checks": [
+    "not_null_stg_executions_price"
+   ],
+   "published": false,
+   "tests_total": 43,
+   "tests_passed": 31
+  },
+  {
+   "scenario": "new_code",
+   "label": "신규 매매구분 코드 유입",
+   "dimension": "유효성(코드값)",
+   "baseline_detected": false,
+   "gate_detected": true,
+   "failed_checks": [
+    "not_null_stg_executions_side"
+   ],
+   "published": false,
+   "tests_total": 43,
+   "tests_passed": 31
+  },
+  {
+   "scenario": "recon_break",
+   "label": "체결-결제 원장 대사 불일치",
+   "dimension": "정합성",
+   "baseline_detected": false,
+   "gate_detected": true,
+   "failed_checks": [
+    "assert_settlement_reconciles"
+   ],
+   "published": false,
+   "tests_total": 43,
+   "tests_passed": 40
+  },
+  {
+   "scenario": "pii",
+   "label": "검색어에 개인정보 유입",
+   "dimension": "컴플라이언스",
+   "baseline_detected": false,
+   "gate_detected": true,
+   "failed_checks": [
+    "no_pii_pattern_stg_app_events_search_keyword"
+   ],
+   "published": false,
+   "tests_total": 43,
+   "tests_passed": 38
+  },
+  {
+   "scenario": "orders_missing",
+   "label": "주문 원장 파티션 누락",
+   "dimension": "참조 무결성",
+   "baseline_detected": true,
+   "gate_detected": true,
+   "failed_checks": [
+    "relationships_stg_executions_order_id__order_id__ref_stg_orders_"
+   ],
+   "published": false,
+   "tests_total": 43,
+   "tests_passed": 42
+  },
+  {
+   "scenario": "session_change",
+   "label": "거래 세션 시간 변경 미반영",
+   "dimension": "유효성(기준 정보)",
+   "baseline_detected": false,
+   "gate_detected": true,
+   "failed_checks": [
+    "not_null_fct_execution_session_cd"
+   ],
+   "published": false,
+   "tests_total": 43,
+   "tests_passed": 38
+  }
+ ]
+}

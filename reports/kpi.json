@@ -1,0 +1,160 @@
+{
+ "p1": {
+  "trade_value_krw": {
+   "label": "일 거래대금(원화)",
+   "baseline_a": {
+    "n": 25,
+    "match_rate": 0.0,
+    "mape": 0.218,
+    "max_err": 1.2832
+   },
+   "baseline_b": {
+    "n": 25,
+    "match_rate": 0.0,
+    "mape": 0.218,
+    "max_err": 1.2619
+   },
+   "semantic": {
+    "n": 25,
+    "match_rate": 1.0,
+    "mape": 0.0,
+    "max_err": 0.0
+   },
+   "team_disagree_rate": 1.0
+  },
+  "trading_customers": {
+   "label": "일 거래 고객 수",
+   "baseline_a": {
+    "n": 25,
+    "match_rate": 0.04,
+    "mape": 0.0612,
+    "max_err": 0.227
+   },
+   "baseline_b": {
+    "n": 25,
+    "match_rate": 0.04,
+    "mape": 0.0612,
+    "max_err": 0.227
+   },
+   "semantic": {
+    "n": 25,
+    "match_rate": 1.0,
+    "mape": 0.0,
+    "max_err": 0.0
+   }
+  },
+  "net_deposit_krw": {
+   "label": "일 순입금(원)",
+   "baseline_a": {
+    "n": 33,
+    "match_rate": 0.1818,
+    "mape": 0.045,
+    "max_err": 0.2559
+   },
+   "semantic": {
+    "n": 33,
+    "match_rate": 1.0,
+    "mape": 0.0,
+    "max_err": 0.0
+   }
+  },
+  "active_customers_hourly": {
+   "label": "시간대별 활성 고객 수",
+   "baseline_a": {
+    "n": 788,
+    "match_rate": 0.0216,
+    "mape": 0.2972,
+    "max_err": 13.0
+   },
+   "semantic": {
+    "n": 788,
+    "match_rate": 1.0,
+    "mape": 0.0,
+    "max_err": 0.0
+   }
+  },
+  "first_trade_rate_14d": {
+   "label": "가입 코호트 14일 첫 거래 전환율",
+   "baseline_a": {
+    "n": 3,
+    "match_rate": 0.0,
+    "mape": 0.0429,
+    "max_err": 0.0638
+   },
+   "semantic": {
+    "n": 3,
+    "match_rate": 1.0,
+    "mape": 0.0,
+    "max_err": 0.0
+   },
+   "truth": [
+    0.5122,
+    0.5442,
+    0.5529
+   ],
+   "baseline_values": [
+    0.5333,
+    0.557,
+    0.5882
+   ]
+  },
+  "consumption_vs_semantic_trade_value": {
+   "n": 25,
+   "match_rate": 1.0,
+   "mape": 0.0,
+   "max_err": 0.0
+  },
+  "issue_counts": {
+   "cancel_rows": 423,
+   "us_date_shift": 7313,
+   "extended_session_execs": 5180,
+   "old_ticker_execs": 67,
+   "internal_execs": 189,
+   "multi_account_customers": 947
+  }
+ },
+ "p2": {
+  "incidents": 8,
+  "baseline_detected": 1,
+  "gate_detected": 8,
+  "baseline_published_bad": 7,
+  "gate_published_bad": 0,
+  "clean_false_alarm": 0,
+  "clean_tests": "43/43"
+ },
+ "p3": {
+  "table": {
+   "precision": 0.138,
+   "recall": 1.0,
+   "predicted": 558,
+   "truth": 77
+  },
+  "column": {
+   "precision": 0.6875,
+   "recall": 1.0,
+   "predicted": 112,
+   "truth": 77
+  }
+ },
+ "docs": {
+  "items": 114,
+  "documented": 114
+ },
+ "data": {
+  "customers": 4000,
+  "internal_customers": 40,
+  "accounts": 4592,
+  "multi_account_customers": 947,
+  "orders": 28793,
+  "executions": 33965,
+  "exec_cancel_rows": 423,
+  "us_executions": 9011,
+  "cash_txn": 42792,
+  "app_events": 179094,
+  "app_event_duplicates": 5195,
+  "app_event_late": 3640,
+  "securities": 100,
+  "fx_days": 33,
+  "period": "2026-10-26~2026-11-27"
+ }
+}

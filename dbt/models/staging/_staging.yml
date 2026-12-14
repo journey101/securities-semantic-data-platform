@@ -1,0 +1,61 @@
+version: 2
+# 원천 검사: 표준 마트로 넘어가기 전 품질 게이트(실패 시 하위 모델 미생성)
+models:
+  - name: stg_executions
+    description: 체결 원장 정규화(코드 매핑·시각 파싱). 취소 처리는 하지 않음.
+    columns:
+      - name: exec_id
+        data_tests: [unique, not_null]
+      - name: side
+        description: 매수/매도 표준 코드. 원천에 신규 코드가 들어오면 NULL이 되어 탐지된다.
+        data_tests: [not_null]
+      - name: exec_status
+        data_tests: [not_null]
+      - name: venue_cd
+        data_tests:
+          - accepted_values:
+              arguments: {values: ['KRX', 'NXT', 'US']}
+      - name: qty
+        data_tests:
+          - value_in_range: {arguments: {min_value: 1}}
+      - name: price
+        data_tests:
+          - not_null
+          - value_in_range: {arguments: {min_value: 0.0001}}
+      - name: order_id
+        data_tests:
+          - relationships:
+              arguments: {to: ref('stg_orders'), field: order_id}
+  - name: stg_orders
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+  - name: stg_cash_txn
+    columns:
+      - name: txn_id
+        data_tests: [unique, not_null]
+      - name: txn_type
+        data_tests: [not_null]
+  - name: stg_app_events
+    columns:
+      - name: search_keyword
+        description: 검색어(자유 입력). 개인정보가 입력될 수 있어 패턴 검사 대상.
+        data_tests: [no_pii_pattern]
+  - name: stg_security_hist
+    columns:
+      - name: security_id
+        data_tests: [not_null]
+  - name: stg_customer
+    columns:
+      - name: customer_id
+        data_tests: [unique, not_null]
+      - name: customer_type
+        data_tests: [not_null]
+  - name: stg_account
+    columns:
+      - name: account_id
+        data_tests: [unique, not_null]
+      - name: customer_id
+        data_tests:
+          - relationships:
+              arguments: {to: ref('stg_customer'), field: customer_id}

@@ -1,0 +1,43 @@
+name: securities_semantic
+version: "1.0.0"
+config-version: 2
+profile: securities_semantic
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+analysis-paths: ["analyses"]
+target-path: "target"
+clean-targets: ["target"]
+
+vars:
+  as_of: "2026-11-28 07:00:00"     # 배치 기준 시각(KST). 미국장 마감(06:00) 이후 일 배치
+  period_start: "2026-10-26"
+  period_end: "2026-11-27"
+  app_event_lookback_hours: 48     # 앱 이벤트 지연 도착 재처리 범위
+
+models:
+  securities_semantic:
+    staging:
+      +schema: staging
+      +materialized: view
+    standard:
+      +schema: standard
+      +materialized: table
+      +contract:
+        enforced: true
+    consumption:
+      +schema: consumption
+      +materialized: table
+
+seeds:
+  securities_semantic:
+    +schema: reference
+
+data_tests:
+  securities_semantic:
+    +severity: error
+
+flags:
+  send_anonymous_usage_stats: false

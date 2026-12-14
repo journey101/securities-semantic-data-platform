@@ -1,0 +1,319 @@
+{
+ "summary": {
+  "table": {
+   "precision": 0.138,
+   "recall": 1.0,
+   "predicted": 558,
+   "truth": 77
+  },
+  "column": {
+   "precision": 0.6875,
+   "recall": 1.0,
+   "predicted": 112,
+   "truth": 77
+  }
+ },
+ "changes": [
+  {
+   "source_column": "bronze.executions.exec_prc",
+   "changed_columns": 5,
+   "table_level": {
+    "predicted": 47,
+    "true_positive": 5,
+    "precision": 0.1064,
+    "recall": 1.0
+   },
+   "column_level": {
+    "predicted": 5,
+    "true_positive": 5,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "missed": [],
+   "metrics": [
+    "trading_metrics.trade_value_krw",
+    "trading_metrics.overseas_share",
+    "trading_metrics.extended_session_share",
+    "trading_metrics.avg_trade_value_krw"
+   ]
+  },
+  {
+   "source_column": "bronze.executions.exec_qty",
+   "changed_columns": 5,
+   "table_level": {
+    "predicted": 47,
+    "true_positive": 5,
+    "precision": 0.1064,
+    "recall": 1.0
+   },
+   "column_level": {
+    "predicted": 5,
+    "true_positive": 5,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "missed": [],
+   "metrics": [
+    "trading_metrics.trade_value_krw",
+    "trading_metrics.overseas_share",
+    "trading_metrics.extended_session_share",
+    "trading_metrics.avg_trade_value_krw"
+   ]
+  },
+  {
+   "source_column": "bronze.executions.exec_tm",
+   "changed_columns": 14,
+   "table_level": {
+    "predicted": 47,
+    "true_positive": 14,
+    "precision": 0.2979,
+    "recall": 1.0
+   },
+   "column_level": {
+    "predicted": 35,
+    "true_positive": 14,
+    "precision": 0.4,
+    "recall": 1.0
+   },
+   "missed": [],
+   "metrics": [
+    "growth_funnel_metrics.signup_week",
+    "growth_funnel_metrics.signups",
+    "growth_funnel_metrics.account_open_rate_14d",
+    "growth_funnel_metrics.funding_rate_14d",
+    "growth_funnel_metrics.first_trade_rate_14d",
+    "trading_metrics.trade_date",
+    "trading_metrics.trade_month",
+    "trading_metrics.venue",
+    "trading_metrics.session",
+    "trading_metrics.listing_market",
+    "trading_metrics.currency",
+    "trading_metrics.trade_value_krw",
+    "trading_metrics.exec_count",
+    "trading_metrics.trading_customers",
+    "trading_metrics.avg_trade_value_krw",
+    "trading_metrics.overseas_share",
+    "trading_metrics.extended_session_share"
+   ]
+  },
+  {
+   "source_column": "bronze.fx_rate.deal_bas_r",
+   "changed_columns": 4,
+   "table_level": {
+    "predicted": 40,
+    "true_positive": 4,
+    "precision": 0.1,
+    "recall": 1.0
+   },
+   "column_level": {
+    "predicted": 4,
+    "true_positive": 4,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "missed": [],
+   "metrics": [
+    "trading_metrics.trade_value_krw",
+    "trading_metrics.overseas_share",
+    "trading_metrics.extended_session_share",
+    "trading_metrics.avg_trade_value_krw"
+   ]
+  },
+  {
+   "source_column": "bronze.cash_txn.txn_amt",
+   "changed_columns": 6,
+   "table_level": {
+    "predicted": 29,
+    "true_positive": 6,
+    "precision": 0.2069,
+    "recall": 1.0
+   },
+   "column_level": {
+    "predicted": 6,
+    "true_positive": 6,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "missed": [],
+   "metrics": [
+    "cash_metrics.net_deposit_krw",
+    "cash_metrics.deposit_krw",
+    "cash_metrics.withdrawal_krw"
+   ]
+  },
+  {
+   "source_column": "bronze.cash_txn.txn_tp_cd",
+   "changed_columns": 7,
+   "table_level": {
+    "predicted": 29,
+    "true_positive": 7,
+    "precision": 0.2414,
+    "recall": 1.0
+   },
+   "column_level": {
+    "predicted": 13,
+    "true_positive": 7,
+    "precision": 0.5385,
+    "recall": 1.0
+   },
+   "missed": [],
+   "metrics": [
+    "cash_metrics.txn_type",
+    "cash_metrics.net_deposit_krw",
+    "cash_metrics.deposit_krw",
+    "cash_metrics.withdrawal_krw",
+    "growth_funnel_metrics.signup_week",
+    "growth_funnel_metrics.signups",
+    "growth_funnel_metrics.account_open_rate_14d",
+    "growth_funnel_metrics.funding_rate_14d",
+    "growth_funnel_metrics.first_trade_rate_14d"
+   ]
+  },
+  {
+   "source_column": "bronze.customer.cust_tp_cd",
+   "changed_columns": 20,
+   "table_level": {
+    "predicted": 76,
+    "true_positive": 20,
+    "precision": 0.2632,
+    "recall": 1.0
+   },
+   "column_level": {
+    "predicted": 28,
+    "true_positive": 20,
+    "precision": 0.7143,
+    "recall": 1.0
+   },
+   "missed": [],
+   "metrics": [
+    "app_activity_metrics.active_customers",
+    "app_activity_metrics.events",
+    "cash_metrics.net_deposit_krw",
+    "cash_metrics.deposit_krw",
+    "cash_metrics.withdrawal_krw",
+    "growth_funnel_metrics.signup_week",
+    "growth_funnel_metrics.signups",
+    "growth_funnel_metrics.account_open_rate_14d",
+    "growth_funnel_metrics.funding_rate_14d",
+    "growth_funnel_metrics.first_trade_rate_14d",
+    "trading_metrics.trade_value_krw",
+    "trading_metrics.exec_count",
+    "trading_metrics.trading_customers",
+    "trading_metrics.avg_trade_value_krw",
+    "trading_metrics.overseas_share",
+    "trading_metrics.extended_session_share"
+   ]
+  },
+  {
+   "source_column": "bronze.customer.birth_yr",
+   "changed_columns": 2,
+   "table_level": {
+    "predicted": 76,
+    "true_positive": 2,
+    "precision": 0.0263,
+    "recall": 1.0
+   },
+   "column_level": {
+    "predicted": 2,
+    "true_positive": 2,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "missed": [],
+   "metrics": []
+  },
+  {
+   "source_column": "bronze.account.acnt_tp_cd",
+   "changed_columns": 2,
+   "table_level": {
+    "predicted": 61,
+    "true_positive": 2,
+    "precision": 0.0328,
+    "recall": 1.0
+   },
+   "column_level": {
+    "predicted": 2,
+    "true_positive": 2,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "missed": [],
+   "metrics": []
+  },
+  {
+   "source_column": "bronze.sec_master_hist.sec_nm",
+   "changed_columns": 2,
+   "table_level": {
+    "predicted": 53,
+    "true_positive": 2,
+    "precision": 0.0377,
+    "recall": 1.0
+   },
+   "column_level": {
+    "predicted": 2,
+    "true_positive": 2,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "missed": [],
+   "metrics": []
+  },
+  {
+   "source_column": "bronze.app_events.search_kwd",
+   "changed_columns": 2,
+   "table_level": {
+    "predicted": 22,
+    "true_positive": 2,
+    "precision": 0.0909,
+    "recall": 1.0
+   },
+   "column_level": {
+    "predicted": 2,
+    "true_positive": 2,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "missed": [],
+   "metrics": []
+  },
+  {
+   "source_column": "bronze.app_events.client_ts",
+   "changed_columns": 7,
+   "table_level": {
+    "predicted": 22,
+    "true_positive": 7,
+    "precision": 0.3182,
+    "recall": 1.0
+   },
+   "column_level": {
+    "predicted": 7,
+    "true_positive": 7,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "missed": [],
+   "metrics": [
+    "app_activity_metrics.event_hour",
+    "app_activity_metrics.event_date"
+   ]
+  },
+  {
+   "source_column": "bronze.orders.ord_prc",
+   "changed_columns": 1,
+   "table_level": {
+    "predicted": 9,
+    "true_positive": 1,
+    "precision": 0.1111,
+    "recall": 1.0
+   },
+   "column_level": {
+    "predicted": 1,
+    "true_positive": 1,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "missed": [],
+   "metrics": []
+  }
+ ]
+}

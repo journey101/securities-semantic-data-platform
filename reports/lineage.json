@@ -1,0 +1,2912 @@
+{
+ "column_edges": [
+  {
+   "target": "consumption.mart_trading_daily.trade_date",
+   "source": "standard.fct_execution.is_internal"
+  },
+  {
+   "target": "consumption.mart_trading_daily.trade_date",
+   "source": "standard.fct_execution.trade_date"
+  },
+  {
+   "target": "consumption.mart_trading_daily.venue_cd",
+   "source": "standard.fct_execution.is_internal"
+  },
+  {
+   "target": "consumption.mart_trading_daily.venue_cd",
+   "source": "standard.fct_execution.venue_cd"
+  },
+  {
+   "target": "consumption.mart_trading_daily.market",
+   "source": "standard.fct_execution.is_internal"
+  },
+  {
+   "target": "consumption.mart_trading_daily.market",
+   "source": "standard.fct_execution.market"
+  },
+  {
+   "target": "consumption.mart_trading_daily.session_cd",
+   "source": "standard.fct_execution.is_internal"
+  },
+  {
+   "target": "consumption.mart_trading_daily.session_cd",
+   "source": "standard.fct_execution.session_cd"
+  },
+  {
+   "target": "consumption.mart_trading_daily.currency",
+   "source": "standard.fct_execution.currency"
+  },
+  {
+   "target": "consumption.mart_trading_daily.currency",
+   "source": "standard.fct_execution.is_internal"
+  },
+  {
+   "target": "consumption.mart_trading_daily.trade_value_krw",
+   "source": "standard.fct_execution.amount_krw"
+  },
+  {
+   "target": "consumption.mart_trading_daily.trade_value_krw",
+   "source": "standard.fct_execution.is_internal"
+  },
+  {
+   "target": "consumption.mart_trading_daily.exec_count",
+   "source": "standard.fct_execution.is_internal"
+  },
+  {
+   "target": "consumption.mart_trading_daily.trading_customers",
+   "source": "standard.fct_execution.customer_id"
+  },
+  {
+   "target": "consumption.mart_trading_daily.trading_customers",
+   "source": "standard.fct_execution.is_internal"
+  },
+  {
+   "target": "consumption.mart_signup_funnel.signup_week",
+   "source": "standard.dim_account.customer_id"
+  },
+  {
+   "target": "consumption.mart_signup_funnel.signup_week",
+   "source": "standard.dim_customer.customer_id"
+  },
+  {
+   "target": "consumption.mart_signup_funnel.signup_week",
+   "source": "standard.dim_customer.is_internal"
+  },
+  {
+   "target": "consumption.mart_signup_funnel.signup_week",
+   "source": "standard.dim_customer.joined_at"
+  },
+  {
+   "target": "consumption.mart_signup_funnel.signup_week",
+   "source": "standard.dim_customer.signup_week"
+  },
+  {
+   "target": "consumption.mart_signup_funnel.signup_week",
+   "source": "standard.fct_cash_movement.customer_id"
+  },
+  {
+   "target": "consumption.mart_signup_funnel.signup_week",
+   "source": "standard.fct_cash_movement.ref_txn_id"
+  },
+  {
+   "target": "consumption.mart_signup_funnel.signup_week",
+   "source": "standard.fct_cash_movement.txn_id"
+  },
+  {
+   "target": "consumption.mart_signup_funnel.signup_week",
+   "source": "standard.fct_cash_movement.txn_type"
+  },
+  {
+   "target": "consumption.mart_signup_funnel.signup_week",
+   "source": "standard.fct_execution.customer_id"
+  },
+  {
+   "target": "consumption.mart_signup_funnel.signups",
+   "source": "standard.dim_account.customer_id"
+  },
+  {
+   "target": "consumption.mart_signup_funnel.signups",
+   "source": "standard.dim_customer.customer_id"
+  },
+  {
+   "target": "consumption.mart_signup_funnel.signups",
+   "source": "standard.dim_customer.is_internal"
+  },
+  {
+   "target": "consumption.mart_signup_funnel.signups",
+   "source": "standard.dim_customer.joined_at"
+  },
+  {
+   "target": "consumption.mart_signup_funnel.signups",
+   "source": "standard.dim_customer.signup_week"
+  },
+  {
+   "target": "consumption.mart_signup_funnel.signups",
+   "source": "standard.fct_cash_movement.customer_id"
+  },
+  {
+   "target": "consumption.mart_signup_funnel.signups",
+   "source": "standard.fct_cash_movement.ref_txn_id"
+  },
+  {
+   "target": "consumption.mart_signup_funnel.signups",
+   "source": "standard.fct_cash_movement.txn_id"
+  },
+  {
+   "target": "consumption.mart_signup_funnel.signups",
+   "source": "standard.fct_cash_movement.txn_type"
+  },
+  {
+   "target": "consumption.mart_signup_funnel.signups",
+   "source": "standard.fct_execution.customer_id"
+  },
+  {
+   "target": "consumption.mart_signup_funnel.opened_14d",
+   "source": "standard.dim_account.customer_id"
+  },
+  {
+   "target": "consumption.mart_signup_funnel.opened_14d",
+   "source": "standard.dim_account.opened_at"
+  },
+  {
+   "target": "consumption.mart_signup_funnel.opened_14d",
+   "source": "standard.dim_customer.customer_id"
+  },
+  {
+   "target": "consumption.mart_signup_funnel.opened_14d",
+   "source": "standard.dim_customer.is_internal"
+  },
+  {
+   "target": "consumption.mart_signup_funnel.opened_14d",
+   "source": "standard.dim_customer.joined_at"
+  },
+  {
+   "target": "consumption.mart_signup_funnel.opened_14d",
+   "source": "standard.dim_customer.signup_week"
+  },
+  {
+   "target": "consumption.mart_signup_funnel.opened_14d",
+   "source": "standard.fct_cash_movement.customer_id"
+  },
+  {
+   "target": "consumption.mart_signup_funnel.opened_14d",
+   "source": "standard.fct_cash_movement.ref_txn_id"
+  },
+  {
+   "target": "consumption.mart_signup_funnel.opened_14d",
+   "source": "standard.fct_cash_movement.txn_id"
+  },
+  {
+   "target": "consumption.mart_signup_funnel.opened_14d",
+   "source": "standard.fct_cash_movement.txn_type"
+  },
+  {
+   "target": "consumption.mart_signup_funnel.opened_14d",
+   "source": "standard.fct_execution.customer_id"
+  },
+  {
+   "target": "consumption.mart_signup_funnel.funded_14d",
+   "source": "standard.dim_account.customer_id"
+  },
+  {
+   "target": "consumption.mart_signup_funnel.funded_14d",
+   "source": "standard.dim_customer.customer_id"
+  },
+  {
+   "target": "consumption.mart_signup_funnel.funded_14d",
+   "source": "standard.dim_customer.is_internal"
+  },
+  {
+   "target": "consumption.mart_signup_funnel.funded_14d",
+   "source": "standard.dim_customer.joined_at"
+  },
+  {
+   "target": "consumption.mart_signup_funnel.funded_14d",
+   "source": "standard.dim_customer.signup_week"
+  },
+  {
+   "target": "consumption.mart_signup_funnel.funded_14d",
+   "source": "standard.fct_cash_movement.customer_id"
+  },
+  {
+   "target": "consumption.mart_signup_funnel.funded_14d",
+   "source": "standard.fct_cash_movement.ref_txn_id"
+  },
+  {
+   "target": "consumption.mart_signup_funnel.funded_14d",
+   "source": "standard.fct_cash_movement.txn_at_kst"
+  },
+  {
+   "target": "consumption.mart_signup_funnel.funded_14d",
+   "source": "standard.fct_cash_movement.txn_id"
+  },
+  {
+   "target": "consumption.mart_signup_funnel.funded_14d",
+   "source": "standard.fct_cash_movement.txn_type"
+  },
+  {
+   "target": "consumption.mart_signup_funnel.funded_14d",
+   "source": "standard.fct_execution.customer_id"
+  },
+  {
+   "target": "consumption.mart_signup_funnel.traded_14d",
+   "source": "standard.dim_account.customer_id"
+  },
+  {
+   "target": "consumption.mart_signup_funnel.traded_14d",
+   "source": "standard.dim_customer.customer_id"
+  },
+  {
+   "target": "consumption.mart_signup_funnel.traded_14d",
+   "source": "standard.dim_customer.is_internal"
+  },
+  {
+   "target": "consumption.mart_signup_funnel.traded_14d",
+   "source": "standard.dim_customer.joined_at"
+  },
+  {
+   "target": "consumption.mart_signup_funnel.traded_14d",
+   "source": "standard.dim_customer.signup_week"
+  },
+  {
+   "target": "consumption.mart_signup_funnel.traded_14d",
+   "source": "standard.fct_cash_movement.customer_id"
+  },
+  {
+   "target": "consumption.mart_signup_funnel.traded_14d",
+   "source": "standard.fct_cash_movement.ref_txn_id"
+  },
+  {
+   "target": "consumption.mart_signup_funnel.traded_14d",
+   "source": "standard.fct_cash_movement.txn_id"
+  },
+  {
+   "target": "consumption.mart_signup_funnel.traded_14d",
+   "source": "standard.fct_cash_movement.txn_type"
+  },
+  {
+   "target": "consumption.mart_signup_funnel.traded_14d",
+   "source": "standard.fct_execution.customer_id"
+  },
+  {
+   "target": "consumption.mart_signup_funnel.traded_14d",
+   "source": "standard.fct_execution.executed_at_kst"
+  },
+  {
+   "target": "consumption.mart_net_deposit_daily.base_date",
+   "source": "standard.fct_cash_movement.base_date"
+  },
+  {
+   "target": "consumption.mart_net_deposit_daily.base_date",
+   "source": "standard.fct_cash_movement.is_internal"
+  },
+  {
+   "target": "consumption.mart_net_deposit_daily.base_date",
+   "source": "standard.fct_cash_movement.txn_type"
+  },
+  {
+   "target": "consumption.mart_net_deposit_daily.net_deposit_krw",
+   "source": "standard.fct_cash_movement.base_date"
+  },
+  {
+   "target": "consumption.mart_net_deposit_daily.net_deposit_krw",
+   "source": "standard.fct_cash_movement.is_internal"
+  },
+  {
+   "target": "consumption.mart_net_deposit_daily.net_deposit_krw",
+   "source": "standard.fct_cash_movement.net_deposit_amount"
+  },
+  {
+   "target": "consumption.mart_net_deposit_daily.net_deposit_krw",
+   "source": "standard.fct_cash_movement.txn_type"
+  },
+  {
+   "target": "consumption.mart_net_deposit_daily.deposit_krw",
+   "source": "standard.fct_cash_movement.amount"
+  },
+  {
+   "target": "consumption.mart_net_deposit_daily.deposit_krw",
+   "source": "standard.fct_cash_movement.base_date"
+  },
+  {
+   "target": "consumption.mart_net_deposit_daily.deposit_krw",
+   "source": "standard.fct_cash_movement.is_internal"
+  },
+  {
+   "target": "consumption.mart_net_deposit_daily.deposit_krw",
+   "source": "standard.fct_cash_movement.txn_type"
+  },
+  {
+   "target": "consumption.mart_net_deposit_daily.withdrawal_krw",
+   "source": "standard.fct_cash_movement.amount"
+  },
+  {
+   "target": "consumption.mart_net_deposit_daily.withdrawal_krw",
+   "source": "standard.fct_cash_movement.base_date"
+  },
+  {
+   "target": "consumption.mart_net_deposit_daily.withdrawal_krw",
+   "source": "standard.fct_cash_movement.is_internal"
+  },
+  {
+   "target": "consumption.mart_net_deposit_daily.withdrawal_krw",
+   "source": "standard.fct_cash_movement.txn_type"
+  },
+  {
+   "target": "consumption.mart_net_deposit_daily.depositing_customers",
+   "source": "standard.fct_cash_movement.base_date"
+  },
+  {
+   "target": "consumption.mart_net_deposit_daily.depositing_customers",
+   "source": "standard.fct_cash_movement.customer_id"
+  },
+  {
+   "target": "consumption.mart_net_deposit_daily.depositing_customers",
+   "source": "standard.fct_cash_movement.is_internal"
+  },
+  {
+   "target": "consumption.mart_net_deposit_daily.depositing_customers",
+   "source": "standard.fct_cash_movement.txn_type"
+  },
+  {
+   "target": "consumption.mart_app_activity_hourly.event_hour",
+   "source": "standard.fct_app_event.customer_id"
+  },
+  {
+   "target": "consumption.mart_app_activity_hourly.event_hour",
+   "source": "standard.fct_app_event.event_hour"
+  },
+  {
+   "target": "consumption.mart_app_activity_hourly.event_hour",
+   "source": "standard.fct_app_event.is_internal"
+  },
+  {
+   "target": "consumption.mart_app_activity_hourly.active_customers",
+   "source": "standard.fct_app_event.customer_id"
+  },
+  {
+   "target": "consumption.mart_app_activity_hourly.active_customers",
+   "source": "standard.fct_app_event.event_hour"
+  },
+  {
+   "target": "consumption.mart_app_activity_hourly.active_customers",
+   "source": "standard.fct_app_event.is_internal"
+  },
+  {
+   "target": "consumption.mart_app_activity_hourly.events",
+   "source": "standard.fct_app_event.customer_id"
+  },
+  {
+   "target": "consumption.mart_app_activity_hourly.events",
+   "source": "standard.fct_app_event.event_hour"
+  },
+  {
+   "target": "consumption.mart_app_activity_hourly.events",
+   "source": "standard.fct_app_event.is_internal"
+  },
+  {
+   "target": "standard.dim_account.account_id",
+   "source": "staging.stg_account.account_id"
+  },
+  {
+   "target": "standard.dim_account.account_id",
+   "source": "staging.stg_account.customer_id"
+  },
+  {
+   "target": "standard.dim_account.account_id",
+   "source": "staging.stg_account.opened_at"
+  },
+  {
+   "target": "standard.dim_account.customer_id",
+   "source": "staging.stg_account.account_id"
+  },
+  {
+   "target": "standard.dim_account.customer_id",
+   "source": "staging.stg_account.customer_id"
+  },
+  {
+   "target": "standard.dim_account.customer_id",
+   "source": "staging.stg_account.opened_at"
+  },
+  {
+   "target": "standard.dim_account.account_type",
+   "source": "staging.stg_account.account_id"
+  },
+  {
+   "target": "standard.dim_account.account_type",
+   "source": "staging.stg_account.account_type"
+  },
+  {
+   "target": "standard.dim_account.account_type",
+   "source": "staging.stg_account.customer_id"
+  },
+  {
+   "target": "standard.dim_account.account_type",
+   "source": "staging.stg_account.opened_at"
+  },
+  {
+   "target": "standard.dim_account.opened_at",
+   "source": "staging.stg_account.account_id"
+  },
+  {
+   "target": "standard.dim_account.opened_at",
+   "source": "staging.stg_account.customer_id"
+  },
+  {
+   "target": "standard.dim_account.opened_at",
+   "source": "staging.stg_account.opened_at"
+  },
+  {
+   "target": "standard.dim_account.closed_date",
+   "source": "staging.stg_account.account_id"
+  },
+  {
+   "target": "standard.dim_account.closed_date",
+   "source": "staging.stg_account.closed_date"
+  },
+  {
+   "target": "standard.dim_account.closed_date",
+   "source": "staging.stg_account.customer_id"
+  },
+  {
+   "target": "standard.dim_account.closed_date",
+   "source": "staging.stg_account.opened_at"
+  },
+  {
+   "target": "standard.dim_account.is_first_account",
+   "source": "staging.stg_account.account_id"
+  },
+  {
+   "target": "standard.dim_account.is_first_account",
+   "source": "staging.stg_account.customer_id"
+  },
+  {
+   "target": "standard.dim_account.is_first_account",
+   "source": "staging.stg_account.opened_at"
+  },
+  {
+   "target": "standard.fct_cash_movement.txn_id",
+   "source": "staging.stg_account.account_id"
+  },
+  {
+   "target": "standard.fct_cash_movement.txn_id",
+   "source": "staging.stg_account.customer_id"
+  },
+  {
+   "target": "standard.fct_cash_movement.txn_id",
+   "source": "staging.stg_cash_txn.account_id"
+  },
+  {
+   "target": "standard.fct_cash_movement.txn_id",
+   "source": "staging.stg_cash_txn.txn_id"
+  },
+  {
+   "target": "standard.fct_cash_movement.txn_id",
+   "source": "staging.stg_customer.customer_id"
+  },
+  {
+   "target": "standard.fct_cash_movement.account_id",
+   "source": "staging.stg_account.account_id"
+  },
+  {
+   "target": "standard.fct_cash_movement.account_id",
+   "source": "staging.stg_account.customer_id"
+  },
+  {
+   "target": "standard.fct_cash_movement.account_id",
+   "source": "staging.stg_cash_txn.account_id"
+  },
+  {
+   "target": "standard.fct_cash_movement.account_id",
+   "source": "staging.stg_customer.customer_id"
+  },
+  {
+   "target": "standard.fct_cash_movement.customer_id",
+   "source": "staging.stg_account.account_id"
+  },
+  {
+   "target": "standard.fct_cash_movement.customer_id",
+   "source": "staging.stg_account.customer_id"
+  },
+  {
+   "target": "standard.fct_cash_movement.customer_id",
+   "source": "staging.stg_cash_txn.account_id"
+  },
+  {
+   "target": "standard.fct_cash_movement.customer_id",
+   "source": "staging.stg_customer.customer_id"
+  },
+  {
+   "target": "standard.fct_cash_movement.is_internal",
+   "source": "staging.stg_account.account_id"
+  },
+  {
+   "target": "standard.fct_cash_movement.is_internal",
+   "source": "staging.stg_account.customer_id"
+  },
+  {
+   "target": "standard.fct_cash_movement.is_internal",
+   "source": "staging.stg_cash_txn.account_id"
+  },
+  {
+   "target": "standard.fct_cash_movement.is_internal",
+   "source": "staging.stg_customer.customer_id"
+  },
+  {
+   "target": "standard.fct_cash_movement.is_internal",
+   "source": "staging.stg_customer.is_internal"
+  },
+  {
+   "target": "standard.fct_cash_movement.txn_type",
+   "source": "staging.stg_account.account_id"
+  },
+  {
+   "target": "standard.fct_cash_movement.txn_type",
+   "source": "staging.stg_account.customer_id"
+  },
+  {
+   "target": "standard.fct_cash_movement.txn_type",
+   "source": "staging.stg_cash_txn.account_id"
+  },
+  {
+   "target": "standard.fct_cash_movement.txn_type",
+   "source": "staging.stg_cash_txn.txn_type"
+  },
+  {
+   "target": "standard.fct_cash_movement.txn_type",
+   "source": "staging.stg_customer.customer_id"
+  },
+  {
+   "target": "standard.fct_cash_movement.currency",
+   "source": "staging.stg_account.account_id"
+  },
+  {
+   "target": "standard.fct_cash_movement.currency",
+   "source": "staging.stg_account.customer_id"
+  },
+  {
+   "target": "standard.fct_cash_movement.currency",
+   "source": "staging.stg_cash_txn.account_id"
+  },
+  {
+   "target": "standard.fct_cash_movement.currency",
+   "source": "staging.stg_cash_txn.currency"
+  },
+  {
+   "target": "standard.fct_cash_movement.currency",
+   "source": "staging.stg_customer.customer_id"
+  },
+  {
+   "target": "standard.fct_cash_movement.txn_at_kst",
+   "source": "staging.stg_account.account_id"
+  },
+  {
+   "target": "standard.fct_cash_movement.txn_at_kst",
+   "source": "staging.stg_account.customer_id"
+  },
+  {
+   "target": "standard.fct_cash_movement.txn_at_kst",
+   "source": "staging.stg_cash_txn.account_id"
+  },
+  {
+   "target": "standard.fct_cash_movement.txn_at_kst",
+   "source": "staging.stg_cash_txn.txn_at_kst"
+  },
+  {
+   "target": "standard.fct_cash_movement.txn_at_kst",
+   "source": "staging.stg_customer.customer_id"
+  },
+  {
+   "target": "standard.fct_cash_movement.base_date",
+   "source": "staging.stg_account.account_id"
+  },
+  {
+   "target": "standard.fct_cash_movement.base_date",
+   "source": "staging.stg_account.customer_id"
+  },
+  {
+   "target": "standard.fct_cash_movement.base_date",
+   "source": "staging.stg_cash_txn.account_id"
+  },
+  {
+   "target": "standard.fct_cash_movement.base_date",
+   "source": "staging.stg_cash_txn.txn_at_kst"
+  },
+  {
+   "target": "standard.fct_cash_movement.base_date",
+   "source": "staging.stg_customer.customer_id"
+  },
+  {
+   "target": "standard.fct_cash_movement.amount",
+   "source": "staging.stg_account.account_id"
+  },
+  {
+   "target": "standard.fct_cash_movement.amount",
+   "source": "staging.stg_account.customer_id"
+  },
+  {
+   "target": "standard.fct_cash_movement.amount",
+   "source": "staging.stg_cash_txn.account_id"
+  },
+  {
+   "target": "standard.fct_cash_movement.amount",
+   "source": "staging.stg_cash_txn.amount"
+  },
+  {
+   "target": "standard.fct_cash_movement.amount",
+   "source": "staging.stg_customer.customer_id"
+  },
+  {
+   "target": "standard.fct_cash_movement.net_deposit_amount",
+   "source": "staging.stg_account.account_id"
+  },
+  {
+   "target": "standard.fct_cash_movement.net_deposit_amount",
+   "source": "staging.stg_account.customer_id"
+  },
+  {
+   "target": "standard.fct_cash_movement.net_deposit_amount",
+   "source": "staging.stg_cash_txn.account_id"
+  },
+  {
+   "target": "standard.fct_cash_movement.net_deposit_amount",
+   "source": "staging.stg_cash_txn.amount"
+  },
+  {
+   "target": "standard.fct_cash_movement.net_deposit_amount",
+   "source": "staging.stg_cash_txn.txn_type"
+  },
+  {
+   "target": "standard.fct_cash_movement.net_deposit_amount",
+   "source": "staging.stg_customer.customer_id"
+  },
+  {
+   "target": "standard.fct_cash_movement.ref_txn_id",
+   "source": "staging.stg_account.account_id"
+  },
+  {
+   "target": "standard.fct_cash_movement.ref_txn_id",
+   "source": "staging.stg_account.customer_id"
+  },
+  {
+   "target": "standard.fct_cash_movement.ref_txn_id",
+   "source": "staging.stg_cash_txn.account_id"
+  },
+  {
+   "target": "standard.fct_cash_movement.ref_txn_id",
+   "source": "staging.stg_cash_txn.ref_txn_id"
+  },
+  {
+   "target": "standard.fct_cash_movement.ref_txn_id",
+   "source": "staging.stg_customer.customer_id"
+  },
+  {
+   "target": "standard.fct_app_event.event_id",
+   "source": "staging.stg_app_events.event_id"
+  },
+  {
+   "target": "standard.fct_app_event.event_id",
+   "source": "staging.stg_app_events.received_at_kst"
+  },
+  {
+   "target": "standard.fct_app_event.customer_id",
+   "source": "staging.stg_app_events.customer_id"
+  },
+  {
+   "target": "standard.fct_app_event.customer_id",
+   "source": "staging.stg_app_events.event_id"
+  },
+  {
+   "target": "standard.fct_app_event.customer_id",
+   "source": "staging.stg_app_events.received_at_kst"
+  },
+  {
+   "target": "standard.fct_app_event.is_internal",
+   "source": "staging.stg_app_events.customer_id"
+  },
+  {
+   "target": "standard.fct_app_event.is_internal",
+   "source": "staging.stg_app_events.event_id"
+  },
+  {
+   "target": "standard.fct_app_event.is_internal",
+   "source": "staging.stg_app_events.received_at_kst"
+  },
+  {
+   "target": "standard.fct_app_event.is_internal",
+   "source": "staging.stg_customer.customer_id"
+  },
+  {
+   "target": "standard.fct_app_event.is_internal",
+   "source": "staging.stg_customer.is_internal"
+  },
+  {
+   "target": "standard.fct_app_event.event_name",
+   "source": "staging.stg_app_events.event_id"
+  },
+  {
+   "target": "standard.fct_app_event.event_name",
+   "source": "staging.stg_app_events.event_name"
+  },
+  {
+   "target": "standard.fct_app_event.event_name",
+   "source": "staging.stg_app_events.received_at_kst"
+  },
+  {
+   "target": "standard.fct_app_event.event_at_kst",
+   "source": "staging.stg_app_events.event_at_kst"
+  },
+  {
+   "target": "standard.fct_app_event.event_at_kst",
+   "source": "staging.stg_app_events.event_id"
+  },
+  {
+   "target": "standard.fct_app_event.event_at_kst",
+   "source": "staging.stg_app_events.received_at_kst"
+  },
+  {
+   "target": "standard.fct_app_event.event_hour",
+   "source": "staging.stg_app_events.event_at_kst"
+  },
+  {
+   "target": "standard.fct_app_event.event_hour",
+   "source": "staging.stg_app_events.event_id"
+  },
+  {
+   "target": "standard.fct_app_event.event_hour",
+   "source": "staging.stg_app_events.received_at_kst"
+  },
+  {
+   "target": "standard.fct_app_event.received_at_kst",
+   "source": "staging.stg_app_events.event_id"
+  },
+  {
+   "target": "standard.fct_app_event.received_at_kst",
+   "source": "staging.stg_app_events.received_at_kst"
+  },
+  {
+   "target": "standard.fct_app_event.arrival_delay_min",
+   "source": "staging.stg_app_events.event_at_kst"
+  },
+  {
+   "target": "standard.fct_app_event.arrival_delay_min",
+   "source": "staging.stg_app_events.event_id"
+  },
+  {
+   "target": "standard.fct_app_event.arrival_delay_min",
+   "source": "staging.stg_app_events.received_at_kst"
+  },
+  {
+   "target": "standard.fct_app_event.search_keyword",
+   "source": "staging.stg_app_events.event_id"
+  },
+  {
+   "target": "standard.fct_app_event.search_keyword",
+   "source": "staging.stg_app_events.received_at_kst"
+  },
+  {
+   "target": "standard.fct_app_event.search_keyword",
+   "source": "staging.stg_app_events.search_keyword"
+  },
+  {
+   "target": "standard.fct_app_event.app_version",
+   "source": "staging.stg_app_events.app_version"
+  },
+  {
+   "target": "standard.fct_app_event.app_version",
+   "source": "staging.stg_app_events.event_id"
+  },
+  {
+   "target": "standard.fct_app_event.app_version",
+   "source": "staging.stg_app_events.received_at_kst"
+  },
+  {
+   "target": "standard.fct_execution.exec_id",
+   "source": "reference.market_calendar.cal_date"
+  },
+  {
+   "target": "standard.fct_execution.exec_id",
+   "source": "reference.market_calendar.is_open"
+  },
+  {
+   "target": "standard.fct_execution.exec_id",
+   "source": "reference.market_calendar.market_cd"
+  },
+  {
+   "target": "standard.fct_execution.exec_id",
+   "source": "reference.trading_session.market_cd"
+  },
+  {
+   "target": "standard.fct_execution.exec_id",
+   "source": "staging.stg_account.account_id"
+  },
+  {
+   "target": "standard.fct_execution.exec_id",
+   "source": "staging.stg_account.customer_id"
+  },
+  {
+   "target": "standard.fct_execution.exec_id",
+   "source": "staging.stg_customer.customer_id"
+  },
+  {
+   "target": "standard.fct_execution.exec_id",
+   "source": "staging.stg_executions.account_id"
+  },
+  {
+   "target": "standard.fct_execution.exec_id",
+   "source": "staging.stg_executions.exec_id"
+  },
+  {
+   "target": "standard.fct_execution.exec_id",
+   "source": "staging.stg_executions.exec_status"
+  },
+  {
+   "target": "standard.fct_execution.exec_id",
+   "source": "staging.stg_executions.executed_at_kst"
+  },
+  {
+   "target": "standard.fct_execution.exec_id",
+   "source": "staging.stg_executions.ref_exec_id"
+  },
+  {
+   "target": "standard.fct_execution.exec_id",
+   "source": "staging.stg_executions.venue_cd"
+  },
+  {
+   "target": "standard.fct_execution.order_id",
+   "source": "reference.market_calendar.cal_date"
+  },
+  {
+   "target": "standard.fct_execution.order_id",
+   "source": "reference.market_calendar.is_open"
+  },
+  {
+   "target": "standard.fct_execution.order_id",
+   "source": "reference.market_calendar.market_cd"
+  },
+  {
+   "target": "standard.fct_execution.order_id",
+   "source": "reference.trading_session.market_cd"
+  },
+  {
+   "target": "standard.fct_execution.order_id",
+   "source": "staging.stg_account.account_id"
+  },
+  {
+   "target": "standard.fct_execution.order_id",
+   "source": "staging.stg_account.customer_id"
+  },
+  {
+   "target": "standard.fct_execution.order_id",
+   "source": "staging.stg_customer.customer_id"
+  },
+  {
+   "target": "standard.fct_execution.order_id",
+   "source": "staging.stg_executions.account_id"
+  },
+  {
+   "target": "standard.fct_execution.order_id",
+   "source": "staging.stg_executions.exec_id"
+  },
+  {
+   "target": "standard.fct_execution.order_id",
+   "source": "staging.stg_executions.exec_status"
+  },
+  {
+   "target": "standard.fct_execution.order_id",
+   "source": "staging.stg_executions.executed_at_kst"
+  },
+  {
+   "target": "standard.fct_execution.order_id",
+   "source": "staging.stg_executions.order_id"
+  },
+  {
+   "target": "standard.fct_execution.order_id",
+   "source": "staging.stg_executions.ref_exec_id"
+  },
+  {
+   "target": "standard.fct_execution.order_id",
+   "source": "staging.stg_executions.venue_cd"
+  },
+  {
+   "target": "standard.fct_execution.account_id",
+   "source": "reference.market_calendar.cal_date"
+  },
+  {
+   "target": "standard.fct_execution.account_id",
+   "source": "reference.market_calendar.is_open"
+  },
+  {
+   "target": "standard.fct_execution.account_id",
+   "source": "reference.market_calendar.market_cd"
+  },
+  {
+   "target": "standard.fct_execution.account_id",
+   "source": "reference.trading_session.market_cd"
+  },
+  {
+   "target": "standard.fct_execution.account_id",
+   "source": "staging.stg_account.account_id"
+  },
+  {
+   "target": "standard.fct_execution.account_id",
+   "source": "staging.stg_account.customer_id"
+  },
+  {
+   "target": "standard.fct_execution.account_id",
+   "source": "staging.stg_customer.customer_id"
+  },
+  {
+   "target": "standard.fct_execution.account_id",
+   "source": "staging.stg_executions.account_id"
+  },
+  {
+   "target": "standard.fct_execution.account_id",
+   "source": "staging.stg_executions.exec_id"
+  },
+  {
+   "target": "standard.fct_execution.account_id",
+   "source": "staging.stg_executions.exec_status"
+  },
+  {
+   "target": "standard.fct_execution.account_id",
+   "source": "staging.stg_executions.executed_at_kst"
+  },
+  {
+   "target": "standard.fct_execution.account_id",
+   "source": "staging.stg_executions.ref_exec_id"
+  },
+  {
+   "target": "standard.fct_execution.account_id",
+   "source": "staging.stg_executions.venue_cd"
+  },
+  {
+   "target": "standard.fct_execution.customer_id",
+   "source": "reference.market_calendar.cal_date"
+  },
+  {
+   "target": "standard.fct_execution.customer_id",
+   "source": "reference.market_calendar.is_open"
+  },
+  {
+   "target": "standard.fct_execution.customer_id",
+   "source": "reference.market_calendar.market_cd"
+  },
+  {
+   "target": "standard.fct_execution.customer_id",
+   "source": "reference.trading_session.market_cd"
+  },
+  {
+   "target": "standard.fct_execution.customer_id",
+   "source": "staging.stg_account.account_id"
+  },
+  {
+   "target": "standard.fct_execution.customer_id",
+   "source": "staging.stg_account.customer_id"
+  },
+  {
+   "target": "standard.fct_execution.customer_id",
+   "source": "staging.stg_customer.customer_id"
+  },
+  {
+   "target": "standard.fct_execution.customer_id",
+   "source": "staging.stg_executions.account_id"
+  },
+  {
+   "target": "standard.fct_execution.customer_id",
+   "source": "staging.stg_executions.exec_id"
+  },
+  {
+   "target": "standard.fct_execution.customer_id",
+   "source": "staging.stg_executions.exec_status"
+  },
+  {
+   "target": "standard.fct_execution.customer_id",
+   "source": "staging.stg_executions.executed_at_kst"
+  },
+  {
+   "target": "standard.fct_execution.customer_id",
+   "source": "staging.stg_executions.ref_exec_id"
+  },
+  {
+   "target": "standard.fct_execution.customer_id",
+   "source": "staging.stg_executions.venue_cd"
+  },
+  {
+   "target": "standard.fct_execution.is_internal",
+   "source": "reference.market_calendar.cal_date"
+  },
+  {
+   "target": "standard.fct_execution.is_internal",
+   "source": "reference.market_calendar.is_open"
+  },
+  {
+   "target": "standard.fct_execution.is_internal",
+   "source": "reference.market_calendar.market_cd"
+  },
+  {
+   "target": "standard.fct_execution.is_internal",
+   "source": "reference.trading_session.market_cd"
+  },
+  {
+   "target": "standard.fct_execution.is_internal",
+   "source": "staging.stg_account.account_id"
+  },
+  {
+   "target": "standard.fct_execution.is_internal",
+   "source": "staging.stg_account.customer_id"
+  },
+  {
+   "target": "standard.fct_execution.is_internal",
+   "source": "staging.stg_customer.customer_id"
+  },
+  {
+   "target": "standard.fct_execution.is_internal",
+   "source": "staging.stg_customer.is_internal"
+  },
+  {
+   "target": "standard.fct_execution.is_internal",
+   "source": "staging.stg_executions.account_id"
+  },
+  {
+   "target": "standard.fct_execution.is_internal",
+   "source": "staging.stg_executions.exec_id"
+  },
+  {
+   "target": "standard.fct_execution.is_internal",
+   "source": "staging.stg_executions.exec_status"
+  },
+  {
+   "target": "standard.fct_execution.is_internal",
+   "source": "staging.stg_executions.executed_at_kst"
+  },
+  {
+   "target": "standard.fct_execution.is_internal",
+   "source": "staging.stg_executions.ref_exec_id"
+  },
+  {
+   "target": "standard.fct_execution.is_internal",
+   "source": "staging.stg_executions.venue_cd"
+  },
+  {
+   "target": "standard.fct_execution.security_id",
+   "source": "reference.market_calendar.cal_date"
+  },
+  {
+   "target": "standard.fct_execution.security_id",
+   "source": "reference.market_calendar.is_open"
+  },
+  {
+   "target": "standard.fct_execution.security_id",
+   "source": "reference.market_calendar.market_cd"
+  },
+  {
+   "target": "standard.fct_execution.security_id",
+   "source": "reference.trading_session.market_cd"
+  },
+  {
+   "target": "standard.fct_execution.security_id",
+   "source": "staging.stg_account.account_id"
+  },
+  {
+   "target": "standard.fct_execution.security_id",
+   "source": "staging.stg_account.customer_id"
+  },
+  {
+   "target": "standard.fct_execution.security_id",
+   "source": "staging.stg_customer.customer_id"
+  },
+  {
+   "target": "standard.fct_execution.security_id",
+   "source": "staging.stg_executions.account_id"
+  },
+  {
+   "target": "standard.fct_execution.security_id",
+   "source": "staging.stg_executions.exec_id"
+  },
+  {
+   "target": "standard.fct_execution.security_id",
+   "source": "staging.stg_executions.exec_status"
+  },
+  {
+   "target": "standard.fct_execution.security_id",
+   "source": "staging.stg_executions.executed_at_kst"
+  },
+  {
+   "target": "standard.fct_execution.security_id",
+   "source": "staging.stg_executions.ref_exec_id"
+  },
+  {
+   "target": "standard.fct_execution.security_id",
+   "source": "staging.stg_executions.symbol"
+  },
+  {
+   "target": "standard.fct_execution.security_id",
+   "source": "staging.stg_executions.venue_cd"
+  },
+  {
+   "target": "standard.fct_execution.security_id",
+   "source": "standard.dim_security.security_id"
+  },
+  {
+   "target": "standard.fct_execution.security_id",
+   "source": "standard.dim_security.symbol"
+  },
+  {
+   "target": "standard.fct_execution.security_id",
+   "source": "standard.dim_security.valid_from"
+  },
+  {
+   "target": "standard.fct_execution.security_id",
+   "source": "standard.dim_security.valid_to"
+  },
+  {
+   "target": "standard.fct_execution.symbol",
+   "source": "reference.market_calendar.cal_date"
+  },
+  {
+   "target": "standard.fct_execution.symbol",
+   "source": "reference.market_calendar.is_open"
+  },
+  {
+   "target": "standard.fct_execution.symbol",
+   "source": "reference.market_calendar.market_cd"
+  },
+  {
+   "target": "standard.fct_execution.symbol",
+   "source": "reference.trading_session.market_cd"
+  },
+  {
+   "target": "standard.fct_execution.symbol",
+   "source": "staging.stg_account.account_id"
+  },
+  {
+   "target": "standard.fct_execution.symbol",
+   "source": "staging.stg_account.customer_id"
+  },
+  {
+   "target": "standard.fct_execution.symbol",
+   "source": "staging.stg_customer.customer_id"
+  },
+  {
+   "target": "standard.fct_execution.symbol",
+   "source": "staging.stg_executions.account_id"
+  },
+  {
+   "target": "standard.fct_execution.symbol",
+   "source": "staging.stg_executions.exec_id"
+  },
+  {
+   "target": "standard.fct_execution.symbol",
+   "source": "staging.stg_executions.exec_status"
+  },
+  {
+   "target": "standard.fct_execution.symbol",
+   "source": "staging.stg_executions.executed_at_kst"
+  },
+  {
+   "target": "standard.fct_execution.symbol",
+   "source": "staging.stg_executions.ref_exec_id"
+  },
+  {
+   "target": "standard.fct_execution.symbol",
+   "source": "staging.stg_executions.symbol"
+  },
+  {
+   "target": "standard.fct_execution.symbol",
+   "source": "staging.stg_executions.venue_cd"
+  },
+  {
+   "target": "standard.fct_execution.symbol",
+   "source": "standard.dim_security.symbol"
+  },
+  {
+   "target": "standard.fct_execution.symbol",
+   "source": "standard.dim_security.valid_from"
+  },
+  {
+   "target": "standard.fct_execution.symbol",
+   "source": "standard.dim_security.valid_to"
+  },
+  {
+   "target": "standard.fct_execution.market",
+   "source": "reference.market_calendar.cal_date"
+  },
+  {
+   "target": "standard.fct_execution.market",
+   "source": "reference.market_calendar.is_open"
+  },
+  {
+   "target": "standard.fct_execution.market",
+   "source": "reference.market_calendar.market_cd"
+  },
+  {
+   "target": "standard.fct_execution.market",
+   "source": "reference.trading_session.market_cd"
+  },
+  {
+   "target": "standard.fct_execution.market",
+   "source": "staging.stg_account.account_id"
+  },
+  {
+   "target": "standard.fct_execution.market",
+   "source": "staging.stg_account.customer_id"
+  },
+  {
+   "target": "standard.fct_execution.market",
+   "source": "staging.stg_customer.customer_id"
+  },
+  {
+   "target": "standard.fct_execution.market",
+   "source": "staging.stg_executions.account_id"
+  },
+  {
+   "target": "standard.fct_execution.market",
+   "source": "staging.stg_executions.exec_id"
+  },
+  {
+   "target": "standard.fct_execution.market",
+   "source": "staging.stg_executions.exec_status"
+  },
+  {
+   "target": "standard.fct_execution.market",
+   "source": "staging.stg_executions.executed_at_kst"
+  },
+  {
+   "target": "standard.fct_execution.market",
+   "source": "staging.stg_executions.ref_exec_id"
+  },
+  {
+   "target": "standard.fct_execution.market",
+   "source": "staging.stg_executions.symbol"
+  },
+  {
+   "target": "standard.fct_execution.market",
+   "source": "staging.stg_executions.venue_cd"
+  },
+  {
+   "target": "standard.fct_execution.market",
+   "source": "standard.dim_security.market"
+  },
+  {
+   "target": "standard.fct_execution.market",
+   "source": "standard.dim_security.symbol"
+  },
+  {
+   "target": "standard.fct_execution.market",
+   "source": "standard.dim_security.valid_from"
+  },
+  {
+   "target": "standard.fct_execution.market",
+   "source": "standard.dim_security.valid_to"
+  },
+  {
+   "target": "standard.fct_execution.venue_cd",
+   "source": "reference.market_calendar.cal_date"
+  },
+  {
+   "target": "standard.fct_execution.venue_cd",
+   "source": "reference.market_calendar.is_open"
+  },
+  {
+   "target": "standard.fct_execution.venue_cd",
+   "source": "reference.market_calendar.market_cd"
+  },
+  {
+   "target": "standard.fct_execution.venue_cd",
+   "source": "reference.trading_session.market_cd"
+  },
+  {
+   "target": "standard.fct_execution.venue_cd",
+   "source": "staging.stg_account.account_id"
+  },
+  {
+   "target": "standard.fct_execution.venue_cd",
+   "source": "staging.stg_account.customer_id"
+  },
+  {
+   "target": "standard.fct_execution.venue_cd",
+   "source": "staging.stg_customer.customer_id"
+  },
+  {
+   "target": "standard.fct_execution.venue_cd",
+   "source": "staging.stg_executions.account_id"
+  },
+  {
+   "target": "standard.fct_execution.venue_cd",
+   "source": "staging.stg_executions.exec_id"
+  },
+  {
+   "target": "standard.fct_execution.venue_cd",
+   "source": "staging.stg_executions.exec_status"
+  },
+  {
+   "target": "standard.fct_execution.venue_cd",
+   "source": "staging.stg_executions.executed_at_kst"
+  },
+  {
+   "target": "standard.fct_execution.venue_cd",
+   "source": "staging.stg_executions.ref_exec_id"
+  },
+  {
+   "target": "standard.fct_execution.venue_cd",
+   "source": "staging.stg_executions.venue_cd"
+  },
+  {
+   "target": "standard.fct_execution.session_cd",
+   "source": "reference.market_calendar.cal_date"
+  },
+  {
+   "target": "standard.fct_execution.session_cd",
+   "source": "reference.market_calendar.is_open"
+  },
+  {
+   "target": "standard.fct_execution.session_cd",
+   "source": "reference.market_calendar.market_cd"
+  },
+  {
+   "target": "standard.fct_execution.session_cd",
+   "source": "reference.trading_session.effective_from"
+  },
+  {
+   "target": "standard.fct_execution.session_cd",
+   "source": "reference.trading_session.end_local"
+  },
+  {
+   "target": "standard.fct_execution.session_cd",
+   "source": "reference.trading_session.market_cd"
+  },
+  {
+   "target": "standard.fct_execution.session_cd",
+   "source": "reference.trading_session.session_cd"
+  },
+  {
+   "target": "standard.fct_execution.session_cd",
+   "source": "reference.trading_session.start_local"
+  },
+  {
+   "target": "standard.fct_execution.session_cd",
+   "source": "reference.trading_session.venue_cd"
+  },
+  {
+   "target": "standard.fct_execution.session_cd",
+   "source": "staging.stg_account.account_id"
+  },
+  {
+   "target": "standard.fct_execution.session_cd",
+   "source": "staging.stg_account.customer_id"
+  },
+  {
+   "target": "standard.fct_execution.session_cd",
+   "source": "staging.stg_customer.customer_id"
+  },
+  {
+   "target": "standard.fct_execution.session_cd",
+   "source": "staging.stg_executions.account_id"
+  },
+  {
+   "target": "standard.fct_execution.session_cd",
+   "source": "staging.stg_executions.exec_id"
+  },
+  {
+   "target": "standard.fct_execution.session_cd",
+   "source": "staging.stg_executions.exec_status"
+  },
+  {
+   "target": "standard.fct_execution.session_cd",
+   "source": "staging.stg_executions.executed_at_kst"
+  },
+  {
+   "target": "standard.fct_execution.session_cd",
+   "source": "staging.stg_executions.ref_exec_id"
+  },
+  {
+   "target": "standard.fct_execution.session_cd",
+   "source": "staging.stg_executions.venue_cd"
+  },
+  {
+   "target": "standard.fct_execution.trade_date",
+   "source": "reference.market_calendar.cal_date"
+  },
+  {
+   "target": "standard.fct_execution.trade_date",
+   "source": "reference.market_calendar.is_open"
+  },
+  {
+   "target": "standard.fct_execution.trade_date",
+   "source": "reference.market_calendar.market_cd"
+  },
+  {
+   "target": "standard.fct_execution.trade_date",
+   "source": "reference.trading_session.market_cd"
+  },
+  {
+   "target": "standard.fct_execution.trade_date",
+   "source": "staging.stg_account.account_id"
+  },
+  {
+   "target": "standard.fct_execution.trade_date",
+   "source": "staging.stg_account.customer_id"
+  },
+  {
+   "target": "standard.fct_execution.trade_date",
+   "source": "staging.stg_customer.customer_id"
+  },
+  {
+   "target": "standard.fct_execution.trade_date",
+   "source": "staging.stg_executions.account_id"
+  },
+  {
+   "target": "standard.fct_execution.trade_date",
+   "source": "staging.stg_executions.exec_id"
+  },
+  {
+   "target": "standard.fct_execution.trade_date",
+   "source": "staging.stg_executions.exec_status"
+  },
+  {
+   "target": "standard.fct_execution.trade_date",
+   "source": "staging.stg_executions.executed_at_kst"
+  },
+  {
+   "target": "standard.fct_execution.trade_date",
+   "source": "staging.stg_executions.ref_exec_id"
+  },
+  {
+   "target": "standard.fct_execution.trade_date",
+   "source": "staging.stg_executions.venue_cd"
+  },
+  {
+   "target": "standard.fct_execution.executed_at_kst",
+   "source": "reference.market_calendar.cal_date"
+  },
+  {
+   "target": "standard.fct_execution.executed_at_kst",
+   "source": "reference.market_calendar.is_open"
+  },
+  {
+   "target": "standard.fct_execution.executed_at_kst",
+   "source": "reference.market_calendar.market_cd"
+  },
+  {
+   "target": "standard.fct_execution.executed_at_kst",
+   "source": "reference.trading_session.market_cd"
+  },
+  {
+   "target": "standard.fct_execution.executed_at_kst",
+   "source": "staging.stg_account.account_id"
+  },
+  {
+   "target": "standard.fct_execution.executed_at_kst",
+   "source": "staging.stg_account.customer_id"
+  },
+  {
+   "target": "standard.fct_execution.executed_at_kst",
+   "source": "staging.stg_customer.customer_id"
+  },
+  {
+   "target": "standard.fct_execution.executed_at_kst",
+   "source": "staging.stg_executions.account_id"
+  },
+  {
+   "target": "standard.fct_execution.executed_at_kst",
+   "source": "staging.stg_executions.exec_id"
+  },
+  {
+   "target": "standard.fct_execution.executed_at_kst",
+   "source": "staging.stg_executions.exec_status"
+  },
+  {
+   "target": "standard.fct_execution.executed_at_kst",
+   "source": "staging.stg_executions.executed_at_kst"
+  },
+  {
+   "target": "standard.fct_execution.executed_at_kst",
+   "source": "staging.stg_executions.ref_exec_id"
+  },
+  {
+   "target": "standard.fct_execution.executed_at_kst",
+   "source": "staging.stg_executions.venue_cd"
+  },
+  {
+   "target": "standard.fct_execution.executed_at_local",
+   "source": "reference.market_calendar.cal_date"
+  },
+  {
+   "target": "standard.fct_execution.executed_at_local",
+   "source": "reference.market_calendar.is_open"
+  },
+  {
+   "target": "standard.fct_execution.executed_at_local",
+   "source": "reference.market_calendar.market_cd"
+  },
+  {
+   "target": "standard.fct_execution.executed_at_local",
+   "source": "reference.trading_session.market_cd"
+  },
+  {
+   "target": "standard.fct_execution.executed_at_local",
+   "source": "staging.stg_account.account_id"
+  },
+  {
+   "target": "standard.fct_execution.executed_at_local",
+   "source": "staging.stg_account.customer_id"
+  },
+  {
+   "target": "standard.fct_execution.executed_at_local",
+   "source": "staging.stg_customer.customer_id"
+  },
+  {
+   "target": "standard.fct_execution.executed_at_local",
+   "source": "staging.stg_executions.account_id"
+  },
+  {
+   "target": "standard.fct_execution.executed_at_local",
+   "source": "staging.stg_executions.exec_id"
+  },
+  {
+   "target": "standard.fct_execution.executed_at_local",
+   "source": "staging.stg_executions.exec_status"
+  },
+  {
+   "target": "standard.fct_execution.executed_at_local",
+   "source": "staging.stg_executions.executed_at_kst"
+  },
+  {
+   "target": "standard.fct_execution.executed_at_local",
+   "source": "staging.stg_executions.ref_exec_id"
+  },
+  {
+   "target": "standard.fct_execution.executed_at_local",
+   "source": "staging.stg_executions.venue_cd"
+  },
+  {
+   "target": "standard.fct_execution.side",
+   "source": "reference.market_calendar.cal_date"
+  },
+  {
+   "target": "standard.fct_execution.side",
+   "source": "reference.market_calendar.is_open"
+  },
+  {
+   "target": "standard.fct_execution.side",
+   "source": "reference.market_calendar.market_cd"
+  },
+  {
+   "target": "standard.fct_execution.side",
+   "source": "reference.trading_session.market_cd"
+  },
+  {
+   "target": "standard.fct_execution.side",
+   "source": "staging.stg_account.account_id"
+  },
+  {
+   "target": "standard.fct_execution.side",
+   "source": "staging.stg_account.customer_id"
+  },
+  {
+   "target": "standard.fct_execution.side",
+   "source": "staging.stg_customer.customer_id"
+  },
+  {
+   "target": "standard.fct_execution.side",
+   "source": "staging.stg_executions.account_id"
+  },
+  {
+   "target": "standard.fct_execution.side",
+   "source": "staging.stg_executions.exec_id"
+  },
+  {
+   "target": "standard.fct_execution.side",
+   "source": "staging.stg_executions.exec_status"
+  },
+  {
+   "target": "standard.fct_execution.side",
+   "source": "staging.stg_executions.executed_at_kst"
+  },
+  {
+   "target": "standard.fct_execution.side",
+   "source": "staging.stg_executions.ref_exec_id"
+  },
+  {
+   "target": "standard.fct_execution.side",
+   "source": "staging.stg_executions.side"
+  },
+  {
+   "target": "standard.fct_execution.side",
+   "source": "staging.stg_executions.venue_cd"
+  },
+  {
+   "target": "standard.fct_execution.qty",
+   "source": "reference.market_calendar.cal_date"
+  },
+  {
+   "target": "standard.fct_execution.qty",
+   "source": "reference.market_calendar.is_open"
+  },
+  {
+   "target": "standard.fct_execution.qty",
+   "source": "reference.market_calendar.market_cd"
+  },
+  {
+   "target": "standard.fct_execution.qty",
+   "source": "reference.trading_session.market_cd"
+  },
+  {
+   "target": "standard.fct_execution.qty",
+   "source": "staging.stg_account.account_id"
+  },
+  {
+   "target": "standard.fct_execution.qty",
+   "source": "staging.stg_account.customer_id"
+  },
+  {
+   "target": "standard.fct_execution.qty",
+   "source": "staging.stg_customer.customer_id"
+  },
+  {
+   "target": "standard.fct_execution.qty",
+   "source": "staging.stg_executions.account_id"
+  },
+  {
+   "target": "standard.fct_execution.qty",
+   "source": "staging.stg_executions.exec_id"
+  },
+  {
+   "target": "standard.fct_execution.qty",
+   "source": "staging.stg_executions.exec_status"
+  },
+  {
+   "target": "standard.fct_execution.qty",
+   "source": "staging.stg_executions.executed_at_kst"
+  },
+  {
+   "target": "standard.fct_execution.qty",
+   "source": "staging.stg_executions.qty"
+  },
+  {
+   "target": "standard.fct_execution.qty",
+   "source": "staging.stg_executions.ref_exec_id"
+  },
+  {
+   "target": "standard.fct_execution.qty",
+   "source": "staging.stg_executions.venue_cd"
+  },
+  {
+   "target": "standard.fct_execution.price",
+   "source": "reference.market_calendar.cal_date"
+  },
+  {
+   "target": "standard.fct_execution.price",
+   "source": "reference.market_calendar.is_open"
+  },
+  {
+   "target": "standard.fct_execution.price",
+   "source": "reference.market_calendar.market_cd"
+  },
+  {
+   "target": "standard.fct_execution.price",
+   "source": "reference.trading_session.market_cd"
+  },
+  {
+   "target": "standard.fct_execution.price",
+   "source": "staging.stg_account.account_id"
+  },
+  {
+   "target": "standard.fct_execution.price",
+   "source": "staging.stg_account.customer_id"
+  },
+  {
+   "target": "standard.fct_execution.price",
+   "source": "staging.stg_customer.customer_id"
+  },
+  {
+   "target": "standard.fct_execution.price",
+   "source": "staging.stg_executions.account_id"
+  },
+  {
+   "target": "standard.fct_execution.price",
+   "source": "staging.stg_executions.exec_id"
+  },
+  {
+   "target": "standard.fct_execution.price",
+   "source": "staging.stg_executions.exec_status"
+  },
+  {
+   "target": "standard.fct_execution.price",
+   "source": "staging.stg_executions.executed_at_kst"
+  },
+  {
+   "target": "standard.fct_execution.price",
+   "source": "staging.stg_executions.price"
+  },
+  {
+   "target": "standard.fct_execution.price",
+   "source": "staging.stg_executions.ref_exec_id"
+  },
+  {
+   "target": "standard.fct_execution.price",
+   "source": "staging.stg_executions.venue_cd"
+  },
+  {
+   "target": "standard.fct_execution.currency",
+   "source": "reference.market_calendar.cal_date"
+  },
+  {
+   "target": "standard.fct_execution.currency",
+   "source": "reference.market_calendar.is_open"
+  },
+  {
+   "target": "standard.fct_execution.currency",
+   "source": "reference.market_calendar.market_cd"
+  },
+  {
+   "target": "standard.fct_execution.currency",
+   "source": "reference.trading_session.market_cd"
+  },
+  {
+   "target": "standard.fct_execution.currency",
+   "source": "staging.stg_account.account_id"
+  },
+  {
+   "target": "standard.fct_execution.currency",
+   "source": "staging.stg_account.customer_id"
+  },
+  {
+   "target": "standard.fct_execution.currency",
+   "source": "staging.stg_customer.customer_id"
+  },
+  {
+   "target": "standard.fct_execution.currency",
+   "source": "staging.stg_executions.account_id"
+  },
+  {
+   "target": "standard.fct_execution.currency",
+   "source": "staging.stg_executions.currency"
+  },
+  {
+   "target": "standard.fct_execution.currency",
+   "source": "staging.stg_executions.exec_id"
+  },
+  {
+   "target": "standard.fct_execution.currency",
+   "source": "staging.stg_executions.exec_status"
+  },
+  {
+   "target": "standard.fct_execution.currency",
+   "source": "staging.stg_executions.executed_at_kst"
+  },
+  {
+   "target": "standard.fct_execution.currency",
+   "source": "staging.stg_executions.ref_exec_id"
+  },
+  {
+   "target": "standard.fct_execution.currency",
+   "source": "staging.stg_executions.venue_cd"
+  },
+  {
+   "target": "standard.fct_execution.amount_local",
+   "source": "reference.market_calendar.cal_date"
+  },
+  {
+   "target": "standard.fct_execution.amount_local",
+   "source": "reference.market_calendar.is_open"
+  },
+  {
+   "target": "standard.fct_execution.amount_local",
+   "source": "reference.market_calendar.market_cd"
+  },
+  {
+   "target": "standard.fct_execution.amount_local",
+   "source": "reference.trading_session.market_cd"
+  },
+  {
+   "target": "standard.fct_execution.amount_local",
+   "source": "staging.stg_account.account_id"
+  },
+  {
+   "target": "standard.fct_execution.amount_local",
+   "source": "staging.stg_account.customer_id"
+  },
+  {
+   "target": "standard.fct_execution.amount_local",
+   "source": "staging.stg_customer.customer_id"
+  },
+  {
+   "target": "standard.fct_execution.amount_local",
+   "source": "staging.stg_executions.account_id"
+  },
+  {
+   "target": "standard.fct_execution.amount_local",
+   "source": "staging.stg_executions.exec_id"
+  },
+  {
+   "target": "standard.fct_execution.amount_local",
+   "source": "staging.stg_executions.exec_status"
+  },
+  {
+   "target": "standard.fct_execution.amount_local",
+   "source": "staging.stg_executions.executed_at_kst"
+  },
+  {
+   "target": "standard.fct_execution.amount_local",
+   "source": "staging.stg_executions.price"
+  },
+  {
+   "target": "standard.fct_execution.amount_local",
+   "source": "staging.stg_executions.qty"
+  },
+  {
+   "target": "standard.fct_execution.amount_local",
+   "source": "staging.stg_executions.ref_exec_id"
+  },
+  {
+   "target": "standard.fct_execution.amount_local",
+   "source": "staging.stg_executions.venue_cd"
+  },
+  {
+   "target": "standard.fct_execution.fx_rate",
+   "source": "reference.market_calendar.cal_date"
+  },
+  {
+   "target": "standard.fct_execution.fx_rate",
+   "source": "reference.market_calendar.is_open"
+  },
+  {
+   "target": "standard.fct_execution.fx_rate",
+   "source": "reference.market_calendar.market_cd"
+  },
+  {
+   "target": "standard.fct_execution.fx_rate",
+   "source": "reference.trading_session.market_cd"
+  },
+  {
+   "target": "standard.fct_execution.fx_rate",
+   "source": "staging.stg_account.account_id"
+  },
+  {
+   "target": "standard.fct_execution.fx_rate",
+   "source": "staging.stg_account.customer_id"
+  },
+  {
+   "target": "standard.fct_execution.fx_rate",
+   "source": "staging.stg_customer.customer_id"
+  },
+  {
+   "target": "standard.fct_execution.fx_rate",
+   "source": "staging.stg_executions.account_id"
+  },
+  {
+   "target": "standard.fct_execution.fx_rate",
+   "source": "staging.stg_executions.currency"
+  },
+  {
+   "target": "standard.fct_execution.fx_rate",
+   "source": "staging.stg_executions.exec_id"
+  },
+  {
+   "target": "standard.fct_execution.fx_rate",
+   "source": "staging.stg_executions.exec_status"
+  },
+  {
+   "target": "standard.fct_execution.fx_rate",
+   "source": "staging.stg_executions.executed_at_kst"
+  },
+  {
+   "target": "standard.fct_execution.fx_rate",
+   "source": "staging.stg_executions.ref_exec_id"
+  },
+  {
+   "target": "standard.fct_execution.fx_rate",
+   "source": "staging.stg_executions.venue_cd"
+  },
+  {
+   "target": "standard.fct_execution.fx_rate",
+   "source": "staging.stg_fx_rate.currency"
+  },
+  {
+   "target": "standard.fct_execution.fx_rate",
+   "source": "staging.stg_fx_rate.krw_rate"
+  },
+  {
+   "target": "standard.fct_execution.fx_rate",
+   "source": "staging.stg_fx_rate.next_published_at"
+  },
+  {
+   "target": "standard.fct_execution.fx_rate",
+   "source": "staging.stg_fx_rate.published_at"
+  },
+  {
+   "target": "standard.fct_execution.amount_krw",
+   "source": "reference.market_calendar.cal_date"
+  },
+  {
+   "target": "standard.fct_execution.amount_krw",
+   "source": "reference.market_calendar.is_open"
+  },
+  {
+   "target": "standard.fct_execution.amount_krw",
+   "source": "reference.market_calendar.market_cd"
+  },
+  {
+   "target": "standard.fct_execution.amount_krw",
+   "source": "reference.trading_session.market_cd"
+  },
+  {
+   "target": "standard.fct_execution.amount_krw",
+   "source": "staging.stg_account.account_id"
+  },
+  {
+   "target": "standard.fct_execution.amount_krw",
+   "source": "staging.stg_account.customer_id"
+  },
+  {
+   "target": "standard.fct_execution.amount_krw",
+   "source": "staging.stg_customer.customer_id"
+  },
+  {
+   "target": "standard.fct_execution.amount_krw",
+   "source": "staging.stg_executions.account_id"
+  },
+  {
+   "target": "standard.fct_execution.amount_krw",
+   "source": "staging.stg_executions.currency"
+  },
+  {
+   "target": "standard.fct_execution.amount_krw",
+   "source": "staging.stg_executions.exec_id"
+  },
+  {
+   "target": "standard.fct_execution.amount_krw",
+   "source": "staging.stg_executions.exec_status"
+  },
+  {
+   "target": "standard.fct_execution.amount_krw",
+   "source": "staging.stg_executions.executed_at_kst"
+  },
+  {
+   "target": "standard.fct_execution.amount_krw",
+   "source": "staging.stg_executions.price"
+  },
+  {
+   "target": "standard.fct_execution.amount_krw",
+   "source": "staging.stg_executions.qty"
+  },
+  {
+   "target": "standard.fct_execution.amount_krw",
+   "source": "staging.stg_executions.ref_exec_id"
+  },
+  {
+   "target": "standard.fct_execution.amount_krw",
+   "source": "staging.stg_executions.venue_cd"
+  },
+  {
+   "target": "standard.fct_execution.amount_krw",
+   "source": "staging.stg_fx_rate.currency"
+  },
+  {
+   "target": "standard.fct_execution.amount_krw",
+   "source": "staging.stg_fx_rate.krw_rate"
+  },
+  {
+   "target": "standard.fct_execution.amount_krw",
+   "source": "staging.stg_fx_rate.next_published_at"
+  },
+  {
+   "target": "standard.fct_execution.amount_krw",
+   "source": "staging.stg_fx_rate.published_at"
+  },
+  {
+   "target": "standard.fct_execution.settle_date",
+   "source": "reference.market_calendar.cal_date"
+  },
+  {
+   "target": "standard.fct_execution.settle_date",
+   "source": "reference.market_calendar.is_open"
+  },
+  {
+   "target": "standard.fct_execution.settle_date",
+   "source": "reference.market_calendar.market_cd"
+  },
+  {
+   "target": "standard.fct_execution.settle_date",
+   "source": "reference.trading_session.market_cd"
+  },
+  {
+   "target": "standard.fct_execution.settle_date",
+   "source": "staging.stg_account.account_id"
+  },
+  {
+   "target": "standard.fct_execution.settle_date",
+   "source": "staging.stg_account.customer_id"
+  },
+  {
+   "target": "standard.fct_execution.settle_date",
+   "source": "staging.stg_customer.customer_id"
+  },
+  {
+   "target": "standard.fct_execution.settle_date",
+   "source": "staging.stg_executions.account_id"
+  },
+  {
+   "target": "standard.fct_execution.settle_date",
+   "source": "staging.stg_executions.exec_id"
+  },
+  {
+   "target": "standard.fct_execution.settle_date",
+   "source": "staging.stg_executions.exec_status"
+  },
+  {
+   "target": "standard.fct_execution.settle_date",
+   "source": "staging.stg_executions.executed_at_kst"
+  },
+  {
+   "target": "standard.fct_execution.settle_date",
+   "source": "staging.stg_executions.ref_exec_id"
+  },
+  {
+   "target": "standard.fct_execution.settle_date",
+   "source": "staging.stg_executions.venue_cd"
+  },
+  {
+   "target": "standard.dim_customer.customer_id",
+   "source": "staging.stg_customer.customer_id"
+  },
+  {
+   "target": "standard.dim_customer.customer_type",
+   "source": "staging.stg_customer.customer_type"
+  },
+  {
+   "target": "standard.dim_customer.is_internal",
+   "source": "staging.stg_customer.is_internal"
+  },
+  {
+   "target": "standard.dim_customer.birth_year",
+   "source": "staging.stg_customer.birth_year"
+  },
+  {
+   "target": "standard.dim_customer.join_channel",
+   "source": "staging.stg_customer.join_channel"
+  },
+  {
+   "target": "standard.dim_customer.joined_at",
+   "source": "staging.stg_customer.joined_at"
+  },
+  {
+   "target": "standard.dim_customer.signup_week",
+   "source": "staging.stg_customer.joined_at"
+  },
+  {
+   "target": "standard.dim_security.security_id",
+   "source": "staging.stg_security_hist.security_id"
+  },
+  {
+   "target": "standard.dim_security.symbol",
+   "source": "staging.stg_security_hist.symbol"
+  },
+  {
+   "target": "standard.dim_security.isin",
+   "source": "staging.stg_security_hist.isin"
+  },
+  {
+   "target": "standard.dim_security.security_name",
+   "source": "staging.stg_security_hist.security_name"
+  },
+  {
+   "target": "standard.dim_security.market",
+   "source": "staging.stg_security_hist.market"
+  },
+  {
+   "target": "standard.dim_security.currency",
+   "source": "staging.stg_security_hist.currency"
+  },
+  {
+   "target": "standard.dim_security.is_nxt_eligible",
+   "source": "staging.stg_security_hist.is_nxt_eligible"
+  },
+  {
+   "target": "standard.dim_security.valid_from",
+   "source": "staging.stg_security_hist.valid_from"
+  },
+  {
+   "target": "standard.dim_security.valid_to",
+   "source": "staging.stg_security_hist.valid_to"
+  },
+  {
+   "target": "standard.dim_security.is_current",
+   "source": "staging.stg_security_hist.valid_to"
+  },
+  {
+   "target": "staging.stg_executions.exec_id",
+   "source": "bronze.executions.exec_no"
+  },
+  {
+   "target": "staging.stg_executions.order_id",
+   "source": "bronze.executions.ord_no"
+  },
+  {
+   "target": "staging.stg_executions.account_id",
+   "source": "bronze.executions.acnt_no"
+  },
+  {
+   "target": "staging.stg_executions.symbol",
+   "source": "bronze.executions.isu_cd"
+  },
+  {
+   "target": "staging.stg_executions.side",
+   "source": "bronze.executions.exec_stat_cd"
+  },
+  {
+   "target": "staging.stg_executions.side",
+   "source": "bronze.executions.sell_buy_cd"
+  },
+  {
+   "target": "staging.stg_executions.side",
+   "source": "reference.code_map.code_domain"
+  },
+  {
+   "target": "staging.stg_executions.side",
+   "source": "reference.code_map.code_std"
+  },
+  {
+   "target": "staging.stg_executions.side",
+   "source": "reference.code_map.code_value"
+  },
+  {
+   "target": "staging.stg_executions.qty",
+   "source": "bronze.executions.exec_qty"
+  },
+  {
+   "target": "staging.stg_executions.price",
+   "source": "bronze.executions.exec_prc"
+  },
+  {
+   "target": "staging.stg_executions.currency",
+   "source": "bronze.executions.crncy_cd"
+  },
+  {
+   "target": "staging.stg_executions.venue_cd",
+   "source": "bronze.executions.exch_cd"
+  },
+  {
+   "target": "staging.stg_executions.executed_at_kst",
+   "source": "bronze.executions.exec_dt"
+  },
+  {
+   "target": "staging.stg_executions.executed_at_kst",
+   "source": "bronze.executions.exec_tm"
+  },
+  {
+   "target": "staging.stg_executions.exec_status",
+   "source": "bronze.executions.exec_stat_cd"
+  },
+  {
+   "target": "staging.stg_executions.exec_status",
+   "source": "bronze.executions.sell_buy_cd"
+  },
+  {
+   "target": "staging.stg_executions.exec_status",
+   "source": "reference.code_map.code_domain"
+  },
+  {
+   "target": "staging.stg_executions.exec_status",
+   "source": "reference.code_map.code_std"
+  },
+  {
+   "target": "staging.stg_executions.exec_status",
+   "source": "reference.code_map.code_value"
+  },
+  {
+   "target": "staging.stg_executions.ref_exec_id",
+   "source": "bronze.executions.ref_exec_no"
+  },
+  {
+   "target": "staging.stg_executions.ingested_at",
+   "source": "bronze.executions._ingested_at"
+  },
+  {
+   "target": "staging.stg_account.account_id",
+   "source": "bronze.account.acnt_no"
+  },
+  {
+   "target": "staging.stg_account.customer_id",
+   "source": "bronze.account.cust_no"
+  },
+  {
+   "target": "staging.stg_account.account_type",
+   "source": "bronze.account.acnt_tp_cd"
+  },
+  {
+   "target": "staging.stg_account.account_type",
+   "source": "reference.code_map.code_domain"
+  },
+  {
+   "target": "staging.stg_account.account_type",
+   "source": "reference.code_map.code_std"
+  },
+  {
+   "target": "staging.stg_account.account_type",
+   "source": "reference.code_map.code_value"
+  },
+  {
+   "target": "staging.stg_account.opened_at",
+   "source": "bronze.account.open_ts"
+  },
+  {
+   "target": "staging.stg_account.closed_date",
+   "source": "bronze.account.close_dt"
+  },
+  {
+   "target": "staging.stg_customer.customer_id",
+   "source": "bronze.customer.cust_no"
+  },
+  {
+   "target": "staging.stg_customer.customer_type",
+   "source": "bronze.customer.cust_tp_cd"
+  },
+  {
+   "target": "staging.stg_customer.customer_type",
+   "source": "reference.code_map.code_domain"
+  },
+  {
+   "target": "staging.stg_customer.customer_type",
+   "source": "reference.code_map.code_std"
+  },
+  {
+   "target": "staging.stg_customer.customer_type",
+   "source": "reference.code_map.code_value"
+  },
+  {
+   "target": "staging.stg_customer.is_internal",
+   "source": "bronze.customer.cust_tp_cd"
+  },
+  {
+   "target": "staging.stg_customer.is_internal",
+   "source": "reference.code_map.code_domain"
+  },
+  {
+   "target": "staging.stg_customer.is_internal",
+   "source": "reference.code_map.code_std"
+  },
+  {
+   "target": "staging.stg_customer.is_internal",
+   "source": "reference.code_map.code_value"
+  },
+  {
+   "target": "staging.stg_customer.birth_year",
+   "source": "bronze.customer.birth_yr"
+  },
+  {
+   "target": "staging.stg_customer.join_channel",
+   "source": "bronze.customer.join_chnl_cd"
+  },
+  {
+   "target": "staging.stg_customer.joined_at",
+   "source": "bronze.customer.join_ts"
+  },
+  {
+   "target": "staging.stg_cash_txn.txn_id",
+   "source": "bronze.cash_txn.txn_id"
+  },
+  {
+   "target": "staging.stg_cash_txn.account_id",
+   "source": "bronze.cash_txn.acnt_no"
+  },
+  {
+   "target": "staging.stg_cash_txn.txn_at_kst",
+   "source": "bronze.cash_txn.txn_ts"
+  },
+  {
+   "target": "staging.stg_cash_txn.txn_type",
+   "source": "bronze.cash_txn.txn_tp_cd"
+  },
+  {
+   "target": "staging.stg_cash_txn.txn_type",
+   "source": "reference.code_map.code_domain"
+  },
+  {
+   "target": "staging.stg_cash_txn.txn_type",
+   "source": "reference.code_map.code_std"
+  },
+  {
+   "target": "staging.stg_cash_txn.txn_type",
+   "source": "reference.code_map.code_value"
+  },
+  {
+   "target": "staging.stg_cash_txn.currency",
+   "source": "bronze.cash_txn.crncy_cd"
+  },
+  {
+   "target": "staging.stg_cash_txn.amount",
+   "source": "bronze.cash_txn.txn_amt"
+  },
+  {
+   "target": "staging.stg_cash_txn.ref_txn_id",
+   "source": "bronze.cash_txn.ref_txn_id"
+  },
+  {
+   "target": "staging.stg_cash_txn.ingested_at",
+   "source": "bronze.cash_txn._ingested_at"
+  },
+  {
+   "target": "staging.stg_app_events.event_id",
+   "source": "bronze.app_events.event_id"
+  },
+  {
+   "target": "staging.stg_app_events.device_id",
+   "source": "bronze.app_events.device_id"
+  },
+  {
+   "target": "staging.stg_app_events.customer_id",
+   "source": "bronze.app_events.cust_no"
+  },
+  {
+   "target": "staging.stg_app_events.event_name",
+   "source": "bronze.app_events.event_nm"
+  },
+  {
+   "target": "staging.stg_app_events.event_at_kst",
+   "source": "bronze.app_events.client_ts"
+  },
+  {
+   "target": "staging.stg_app_events.received_at_kst",
+   "source": "bronze.app_events.recv_ts"
+  },
+  {
+   "target": "staging.stg_app_events.search_keyword",
+   "source": "bronze.app_events.search_kwd"
+  },
+  {
+   "target": "staging.stg_app_events.app_version",
+   "source": "bronze.app_events.app_ver"
+  },
+  {
+   "target": "staging.stg_app_events.ingested_at",
+   "source": "bronze.app_events._ingested_at"
+  },
+  {
+   "target": "staging.stg_security_hist.security_id",
+   "source": "bronze.sec_master_hist.security_id"
+  },
+  {
+   "target": "staging.stg_security_hist.symbol",
+   "source": "bronze.sec_master_hist.isu_cd"
+  },
+  {
+   "target": "staging.stg_security_hist.isin",
+   "source": "bronze.sec_master_hist.isin"
+  },
+  {
+   "target": "staging.stg_security_hist.security_name",
+   "source": "bronze.sec_master_hist.sec_nm"
+  },
+  {
+   "target": "staging.stg_security_hist.market",
+   "source": "bronze.sec_master_hist.mkt_cd"
+  },
+  {
+   "target": "staging.stg_security_hist.currency",
+   "source": "bronze.sec_master_hist.crncy_cd"
+  },
+  {
+   "target": "staging.stg_security_hist.is_nxt_eligible",
+   "source": "bronze.sec_master_hist.nxt_yn"
+  },
+  {
+   "target": "staging.stg_security_hist.valid_from",
+   "source": "bronze.sec_master_hist.valid_from"
+  },
+  {
+   "target": "staging.stg_security_hist.valid_to",
+   "source": "bronze.sec_master_hist.valid_to"
+  },
+  {
+   "target": "staging.stg_orders.order_id",
+   "source": "bronze.orders.ord_no"
+  },
+  {
+   "target": "staging.stg_orders.account_id",
+   "source": "bronze.orders.acnt_no"
+  },
+  {
+   "target": "staging.stg_orders.symbol",
+   "source": "bronze.orders.isu_cd"
+  },
+  {
+   "target": "staging.stg_orders.side",
+   "source": "bronze.orders.sell_buy_cd"
+  },
+  {
+   "target": "staging.stg_orders.side",
+   "source": "reference.code_map.code_domain"
+  },
+  {
+   "target": "staging.stg_orders.side",
+   "source": "reference.code_map.code_std"
+  },
+  {
+   "target": "staging.stg_orders.side",
+   "source": "reference.code_map.code_value"
+  },
+  {
+   "target": "staging.stg_orders.order_qty",
+   "source": "bronze.orders.ord_qty"
+  },
+  {
+   "target": "staging.stg_orders.order_price",
+   "source": "bronze.orders.ord_prc"
+  },
+  {
+   "target": "staging.stg_orders.ordered_at_kst",
+   "source": "bronze.orders.ord_ts"
+  },
+  {
+   "target": "staging.stg_orders.route_cd",
+   "source": "bronze.orders.ord_rte_cd"
+  },
+  {
+   "target": "staging.stg_orders.order_status",
+   "source": "bronze.orders.ord_stat_cd"
+  },
+  {
+   "target": "staging.stg_fx_rate.currency",
+   "source": "bronze.fx_rate.crncy_cd"
+  },
+  {
+   "target": "staging.stg_fx_rate.currency",
+   "source": "bronze.fx_rate.ntc_ts"
+  },
+  {
+   "target": "staging.stg_fx_rate.base_date",
+   "source": "bronze.fx_rate.base_dt"
+  },
+  {
+   "target": "staging.stg_fx_rate.base_date",
+   "source": "bronze.fx_rate.crncy_cd"
+  },
+  {
+   "target": "staging.stg_fx_rate.base_date",
+   "source": "bronze.fx_rate.ntc_ts"
+  },
+  {
+   "target": "staging.stg_fx_rate.notice_seq",
+   "source": "bronze.fx_rate.crncy_cd"
+  },
+  {
+   "target": "staging.stg_fx_rate.notice_seq",
+   "source": "bronze.fx_rate.ntc_seq"
+  },
+  {
+   "target": "staging.stg_fx_rate.notice_seq",
+   "source": "bronze.fx_rate.ntc_ts"
+  },
+  {
+   "target": "staging.stg_fx_rate.krw_rate",
+   "source": "bronze.fx_rate.crncy_cd"
+  },
+  {
+   "target": "staging.stg_fx_rate.krw_rate",
+   "source": "bronze.fx_rate.deal_bas_r"
+  },
+  {
+   "target": "staging.stg_fx_rate.krw_rate",
+   "source": "bronze.fx_rate.ntc_ts"
+  },
+  {
+   "target": "staging.stg_fx_rate.published_at",
+   "source": "bronze.fx_rate.crncy_cd"
+  },
+  {
+   "target": "staging.stg_fx_rate.published_at",
+   "source": "bronze.fx_rate.ntc_ts"
+  },
+  {
+   "target": "staging.stg_fx_rate.next_published_at",
+   "source": "bronze.fx_rate.crncy_cd"
+  },
+  {
+   "target": "staging.stg_fx_rate.next_published_at",
+   "source": "bronze.fx_rate.ntc_ts"
+  }
+ ],
+ "model_inputs": {
+  "consumption.mart_trading_daily": [
+   "standard.fct_execution"
+  ],
+  "consumption.mart_signup_funnel": [
+   "standard.fct_cash_movement",
+   "standard.dim_account",
+   "standard.fct_execution",
+   "standard.dim_customer"
+  ],
+  "consumption.mart_net_deposit_daily": [
+   "standard.fct_cash_movement"
+  ],
+  "consumption.mart_app_activity_hourly": [
+   "standard.fct_app_event"
+  ],
+  "standard.dim_account": [
+   "staging.stg_account"
+  ],
+  "standard.fct_cash_movement": [
+   "staging.stg_cash_txn",
+   "staging.stg_account",
+   "staging.stg_customer"
+  ],
+  "standard.fct_app_event": [
+   "staging.stg_app_events",
+   "staging.stg_customer"
+  ],
+  "standard.fct_execution": [
+   "staging.stg_executions",
+   "reference.market_calendar",
+   "staging.stg_account",
+   "staging.stg_customer",
+   "standard.dim_security",
+   "reference.trading_session",
+   "staging.stg_fx_rate"
+  ],
+  "standard.dim_customer": [
+   "staging.stg_customer"
+  ],
+  "standard.dim_security": [
+   "staging.stg_security_hist"
+  ],
+  "staging.stg_executions": [
+   "bronze.executions",
+   "reference.code_map"
+  ],
+  "staging.stg_account": [
+   "bronze.account",
+   "reference.code_map"
+  ],
+  "staging.stg_customer": [
+   "bronze.customer",
+   "reference.code_map"
+  ],
+  "staging.stg_cash_txn": [
+   "bronze.cash_txn",
+   "reference.code_map"
+  ],
+  "staging.stg_app_events": [
+   "bronze.app_events"
+  ],
+  "staging.stg_security_hist": [
+   "bronze.sec_master_hist"
+  ],
+  "staging.stg_orders": [
+   "bronze.orders",
+   "reference.code_map"
+  ],
+  "staging.stg_fx_rate": [
+   "bronze.fx_rate"
+  ]
+ },
+ "tables": [
+  "bronze.account",
+  "bronze.app_events",
+  "bronze.cash_txn",
+  "bronze.customer",
+  "bronze.executions",
+  "bronze.fx_rate",
+  "bronze.orders",
+  "bronze.sec_master_hist",
+  "consumption.mart_app_activity_hourly",
+  "consumption.mart_net_deposit_daily",
+  "consumption.mart_signup_funnel",
+  "consumption.mart_trading_daily",
+  "reference.code_map",
+  "reference.market_calendar",
+  "reference.trading_session",
+  "staging.stg_account",
+  "staging.stg_app_events",
+  "staging.stg_cash_txn",
+  "staging.stg_customer",
+  "staging.stg_executions",
+  "staging.stg_fx_rate",
+  "staging.stg_orders",
+  "staging.stg_security_hist",
+  "standard.dim_account",
+  "standard.dim_customer",
+  "standard.dim_security",
+  "standard.fct_app_event",
+  "standard.fct_cash_movement",
+  "standard.fct_execution"
+ ],
+ "columns": {
+  "bronze.account": [
+   "acnt_no",
+   "cust_no",
+   "acnt_tp_cd",
+   "open_ts",
+   "close_dt"
+  ],
+  "bronze.app_events": [
+   "event_id",
+   "device_id",
+   "cust_no",
+   "event_nm",
+   "client_ts",
+   "recv_ts",
+   "search_kwd",
+   "app_ver",
+   "_ingested_at",
+   "dt"
+  ],
+  "bronze.cash_txn": [
+   "txn_id",
+   "acnt_no",
+   "txn_ts",
+   "txn_tp_cd",
+   "crncy_cd",
+   "txn_amt",
+   "ref_txn_id",
+   "_ingested_at",
+   "dt"
+  ],
+  "bronze.customer": [
+   "cust_no",
+   "cust_tp_cd",
+   "birth_yr",
+   "join_chnl_cd",
+   "join_ts"
+  ],
+  "bronze.executions": [
+   "exec_no",
+   "ord_no",
+   "acnt_no",
+   "isu_cd",
+   "sell_buy_cd",
+   "exec_qty",
+   "exec_prc",
+   "crncy_cd",
+   "exch_cd",
+   "exec_dt",
+   "exec_tm",
+   "exec_stat_cd",
+   "ref_exec_no",
+   "_ingested_at",
+   "dt"
+  ],
+  "bronze.fx_rate": [
+   "base_dt",
+   "ntc_seq",
+   "crncy_cd",
+   "deal_bas_r",
+   "ntc_ts"
+  ],
+  "bronze.orders": [
+   "ord_no",
+   "acnt_no",
+   "isu_cd",
+   "sell_buy_cd",
+   "ord_qty",
+   "ord_prc",
+   "ord_ts",
+   "ord_rte_cd",
+   "ord_stat_cd",
+   "_ingested_at",
+   "dt"
+  ],
+  "bronze.sec_master_hist": [
+   "security_id",
+   "isu_cd",
+   "isin",
+   "sec_nm",
+   "mkt_cd",
+   "crncy_cd",
+   "nxt_yn",
+   "valid_from",
+   "valid_to"
+  ],
+  "consumption.mart_app_activity_hourly": [
+   "event_hour",
+   "active_customers",
+   "events"
+  ],
+  "consumption.mart_net_deposit_daily": [
+   "base_date",
+   "net_deposit_krw",
+   "deposit_krw",
+   "withdrawal_krw",
+   "depositing_customers"
+  ],
+  "consumption.mart_signup_funnel": [
+   "signup_week",
+   "signups",
+   "opened_14d",
+   "funded_14d",
+   "traded_14d"
+  ],
+  "consumption.mart_trading_daily": [
+   "trade_date",
+   "venue_cd",
+   "market",
+   "session_cd",
+   "currency",
+   "trade_value_krw",
+   "exec_count",
+   "trading_customers"
+  ],
+  "reference.code_map": [
+   "code_domain",
+   "code_value",
+   "code_std",
+   "code_nm"
+  ],
+  "reference.market_calendar": [
+   "market_cd",
+   "cal_date",
+   "is_open",
+   "regular_close_local"
+  ],
+  "reference.trading_session": [
+   "venue_cd",
+   "session_cd",
+   "session_nm",
+   "start_local",
+   "end_local",
+   "venue_tz",
+   "market_cd",
+   "effective_from"
+  ],
+  "staging.stg_account": [
+   "account_id",
+   "customer_id",
+   "account_type",
+   "opened_at",
+   "closed_date"
+  ],
+  "staging.stg_app_events": [
+   "event_id",
+   "device_id",
+   "customer_id",
+   "event_name",
+   "event_at_kst",
+   "received_at_kst",
+   "search_keyword",
+   "app_version",
+   "ingested_at"
+  ],
+  "staging.stg_cash_txn": [
+   "txn_id",
+   "account_id",
+   "txn_at_kst",
+   "txn_type",
+   "currency",
+   "amount",
+   "ref_txn_id",
+   "ingested_at"
+  ],
+  "staging.stg_customer": [
+   "customer_id",
+   "customer_type",
+   "is_internal",
+   "birth_year",
+   "join_channel",
+   "joined_at"
+  ],
+  "staging.stg_executions": [
+   "exec_id",
+   "order_id",
+   "account_id",
+   "symbol",
+   "side",
+   "qty",
+   "price",
+   "currency",
+   "venue_cd",
+   "executed_at_kst",
+   "exec_status",
+   "ref_exec_id",
+   "ingested_at"
+  ],
+  "staging.stg_fx_rate": [
+   "currency",
+   "base_date",
+   "notice_seq",
+   "krw_rate",
+   "published_at",
+   "next_published_at"
+  ],
+  "staging.stg_orders": [
+   "order_id",
+   "account_id",
+   "symbol",
+   "side",
+   "order_qty",
+   "order_price",
+   "ordered_at_kst",
+   "route_cd",
+   "order_status"
+  ],
+  "staging.stg_security_hist": [
+   "security_id",
+   "symbol",
+   "isin",
+   "security_name",
+   "market",
+   "currency",
+   "is_nxt_eligible",
+   "valid_from",
+   "valid_to"
+  ],
+  "standard.dim_account": [
+   "account_id",
+   "customer_id",
+   "account_type",
+   "opened_at",
+   "closed_date",
+   "is_first_account"
+  ],
+  "standard.dim_customer": [
+   "customer_id",
+   "customer_type",
+   "is_internal",
+   "birth_year",
+   "join_channel",
+   "joined_at",
+   "signup_week"
+  ],
+  "standard.dim_security": [
+   "security_id",
+   "symbol",
+   "isin",
+   "security_name",
+   "market",
+   "currency",
+   "is_nxt_eligible",
+   "valid_from",
+   "valid_to",
+   "is_current"
+  ],
+  "standard.fct_app_event": [
+   "event_id",
+   "customer_id",
+   "is_internal",
+   "event_name",
+   "event_at_kst",
+   "event_hour",
+   "received_at_kst",
+   "arrival_delay_min",
+   "search_keyword",
+   "app_version"
+  ],
+  "standard.fct_cash_movement": [
+   "txn_id",
+   "account_id",
+   "customer_id",
+   "is_internal",
+   "txn_type",
+   "currency",
+   "txn_at_kst",
+   "base_date",
+   "amount",
+   "net_deposit_amount",
+   "ref_txn_id"
+  ],
+  "standard.fct_execution": [
+   "exec_id",
+   "order_id",
+   "account_id",
+   "customer_id",
+   "is_internal",
+   "security_id",
+   "symbol",
+   "market",
+   "venue_cd",
+   "session_cd",
+   "trade_date",
+   "executed_at_kst",
+   "executed_at_local",
+   "side",
+   "qty",
+   "price",
+   "currency",
+   "amount_local",
+   "fx_rate",
+   "amount_krw",
+   "settle_date"
+  ]
+ }
+}

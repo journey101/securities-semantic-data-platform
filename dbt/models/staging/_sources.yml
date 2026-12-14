@@ -1,0 +1,36 @@
+version: 2
+
+sources:
+  - name: bronze
+    description: >
+      원천 수집·표준화 파이프라인(Financial Data DE 담당)이 적재한 원천 사본.
+      이 프로젝트는 이 계층 이후의 변환(표준 마트·소비 마트·의미 계층)을 다룬다.
+    meta:
+      owner: financial-data-de
+    tables:
+      - name: customer
+        meta: {external_location: "read_parquet('{{ env_var('BRONZE_DIR', '../data/bronze') }}/customer.parquet')", pii: true}
+        description: 고객 원장. 개인 식별 정보는 원천 단계에서 제외되어 있고 고객번호만 존재.
+      - name: account
+        meta: {external_location: "read_parquet('{{ env_var('BRONZE_DIR', '../data/bronze') }}/account.parquet')"}
+        description: 계좌 원장. 고객 1명이 종합위탁·ISA·연금저축 등 여러 계좌를 가질 수 있음.
+      - name: sec_master_hist
+        meta: {external_location: "read_parquet('{{ env_var('BRONZE_DIR', '../data/bronze') }}/sec_master_hist.parquet')"}
+        description: 종목 마스터 이력. 티커 변경 시 같은 security_id에 유효기간이 다른 행이 생긴다.
+      - name: fx_rate
+        meta: {external_location: "read_parquet('{{ env_var('BRONZE_DIR', '../data/bronze') }}/fx_rate.parquet')"}
+        description: 매매기준율 고시 이력(국내 영업일 08:30 1회차).
+      - name: orders
+        meta: {external_location: "read_parquet('{{ env_var('BRONZE_DIR', '../data/bronze') }}/orders/*/*.parquet', hive_partitioning = true, union_by_name = true)"}
+        description: 주문 원장. 미체결·취소 주문 포함.
+      - name: executions
+        meta: {external_location: "read_parquet('{{ env_var('BRONZE_DIR', '../data/bronze') }}/executions/*/*.parquet', hive_partitioning = true, union_by_name = true)"}
+        description: >
+          체결 원장. exec_dt·exec_tm은 KST 문자열(미국주식 포함).
+          체결 취소는 exec_stat_cd='2' 행이 ref_exec_no로 원 체결을 가리키는 방식으로 기록된다.
+      - name: cash_txn
+        meta: {external_location: "read_parquet('{{ env_var('BRONZE_DIR', '../data/bronze') }}/cash_txn/*/*.parquet', hive_partitioning = true, union_by_name = true)"}
+        description: 입출금·결제 거래 원장. 입금 정정(txn_tp_cd='11')은 원 입금을 ref_txn_id로 가리킨다.
+      - name: app_events
+        meta: {external_location: "read_parquet('{{ env_var('BRONZE_DIR', '../data/bronze') }}/app_events/*/*.parquet', hive_partitioning = true, union_by_name = true)"}
+        description: MTS 앱 행동 로그. 수신 시각(recv_ts) 기준 파티션. 재전송 중복과 지연 도착이 있다.

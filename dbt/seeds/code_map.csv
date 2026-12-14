@@ -1,0 +1,15 @@
+code_domain,code_value,code_std,code_nm
+exec_stat_cd,1,FILL,체결
+exec_stat_cd,2,CANCEL,체결 취소(정정)
+sell_buy_cd,1,SELL,매도
+sell_buy_cd,2,BUY,매수
+txn_tp_cd,10,DEPOSIT,입금
+txn_tp_cd,11,DEPOSIT_REVERSAL,입금 정정(취소)
+txn_tp_cd,20,WITHDRAWAL,출금
+txn_tp_cd,30,BUY_SETTLEMENT,매수 결제
+txn_tp_cd,40,SELL_SETTLEMENT,매도 결제
+acnt_tp_cd,01,BROKERAGE,종합위탁
+acnt_tp_cd,02,ISA,ISA
+acnt_tp_cd,03,PENSION,연금저축
+cust_tp_cd,01,INDIVIDUAL,개인
+cust_tp_cd,99,INTERNAL_TEST,내부 테스트

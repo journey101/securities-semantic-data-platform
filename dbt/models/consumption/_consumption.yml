@@ -1,0 +1,40 @@
+version: 2
+# 소비 영역 마트. 표준 마트에서만 파생하고, 마트별 갱신 주기·SLA·소비처를 meta로 명시한다.
+models:
+  - name: mart_trading_daily
+    description: 일·거래소·세션별 거래대금·체결 건수·거래 고객 수. 경영 대시보드·일일 리포트용.
+    meta: {consumers: [전략, 리서치, 경영 대시보드], refresh: 일 배치, sla: "07:00 KST", accuracy: 표준 마트 합계와 일치(대사 테스트)}
+    columns:
+      - {name: trade_date, description: 거래소 현지 거래일, data_tests: [not_null]}
+      - {name: venue_cd, description: "체결 거래소(KRX, NXT, US)"}
+      - {name: market, description: 상장 시장}
+      - {name: session_cd, description: "거래 세션(PRE, REGULAR, AFTER)"}
+      - {name: currency, description: 거래 통화}
+      - {name: trade_value_krw, description: 원화 환산 거래대금}
+      - {name: exec_count, description: 유효 체결 건수}
+      - {name: trading_customers, description: "해당 일·거래소·세션의 거래 고객 수. 다른 단위로 합산하지 않고 metric view의 trading_customers를 사용"}
+  - name: mart_net_deposit_daily
+    description: 일별 순입금(입금 − 입금 정정 − 출금). 자금 유입 모니터링용.
+    meta: {consumers: [전략, 재무], refresh: 일 배치, sla: "07:00 KST"}
+    columns:
+      - {name: base_date, description: 기준일(KST), data_tests: [unique, not_null]}
+      - {name: net_deposit_krw, description: 순입금(원)}
+      - {name: deposit_krw, description: 입금액(정정 전, 원)}
+      - {name: withdrawal_krw, description: 출금액(원)}
+      - {name: depositing_customers, description: 입금 고객 수}
+  - name: mart_app_activity_hourly
+    description: 시간 단위 활성 고객 수. 매시 15분 갱신, 지연 도착 이벤트 반영을 위해 최근 48시간 재계산.
+    meta: {consumers: [그로스, 프로덕트], refresh: 시간 배치, sla: "매시 15분", completeness_window: 48시간}
+    columns:
+      - {name: event_hour, description: 이벤트 발생 시각 기준 1시간 버킷(KST), data_tests: [unique, not_null]}
+      - {name: active_customers, description: 해당 시간에 이벤트가 있는 로그인 고객 수}
+      - {name: events, description: 중복 제거 후 이벤트 수}
+  - name: mart_signup_funnel
+    description: 가입 주차 코호트별 14일 전환(계좌개설 → 첫 입금 → 첫 체결). AARRR의 Activation 단계 지표.
+    meta: {consumers: [그로스, 마케팅], refresh: 일 배치, sla: "07:00 KST"}
+    columns:
+      - {name: signup_week, description: 가입 주차(월요일 시작), data_tests: [unique, not_null]}
+      - {name: signups, description: 가입자 수(내부 테스트 계정 제외)}
+      - {name: opened_14d, description: 가입 후 14일 안에 계좌를 개설한 고객 수}
+      - {name: funded_14d, description: 가입 후 14일 안에 첫 입금(정정되지 않은 입금)한 고객 수}
+      - {name: traded_14d, description: 가입 후 14일 안에 첫 유효 체결이 있는 고객 수}

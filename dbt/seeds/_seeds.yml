@@ -1,0 +1,14 @@
+version: 2
+seeds:
+  - name: code_map
+    description: 원천 코드값과 표준 코드 매핑. 신규 코드가 들어오면 매핑 누락 검사로 탐지한다.
+    config:
+      column_types: {code_domain: varchar, code_value: varchar, code_std: varchar, code_nm: varchar}
+  - name: market_calendar
+    description: 국내(KR)·미국(US) 시장 영업일과 정규장 마감 시각(현지). 결제일(T+2/T+1) 계산과 조기 폐장 처리에 사용.
+    config:
+      column_types: {market_cd: varchar, cal_date: date, is_open: boolean, regular_close_local: time}
+  - name: trading_session
+    description: 거래소별 세션 시간(현지 시각)과 적용 시작일. 넥스트레이드 프리·애프터마켓, KRX 애프터마켓, 미국 프리·정규·애프터마켓.
+    config:
+      column_types: {venue_cd: varchar, session_cd: varchar, session_nm: varchar, start_local: time, end_local: time, venue_tz: varchar, market_cd: varchar, effective_from: date}

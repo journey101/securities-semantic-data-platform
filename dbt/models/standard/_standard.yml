@@ -1,0 +1,106 @@
+version: 2
+# 표준 영역(Subject-Oriented) 마트. 컬럼 타입은 contract로 고정해 원천 변경이 소비 영역으로 번지지 않게 한다.
+models:
+  - name: dim_customer
+    description: 고객 차원. 내부 테스트 계정 여부(is_internal)와 가입 주차를 표준 정의로 제공.
+    meta: {subject_area: 고객, grain: 고객 1명, owner: data-analytics-engineering, refresh: 일 배치, classification: 개인신용정보(가명)}
+    columns:
+      - {name: customer_id, data_type: varchar, description: 고객번호(가명), constraints: [{type: not_null}], data_tests: [unique]}
+      - {name: customer_type, data_type: varchar, description: "고객 유형 표준 코드(INDIVIDUAL, INTERNAL_TEST)"}
+      - {name: is_internal, data_type: boolean, description: 내부 테스트 계정 여부. 모든 지표에서 제외 조건으로 사용}
+      - {name: birth_year, data_type: integer, description: 출생 연도}
+      - {name: join_channel, data_type: varchar, description: 가입 채널}
+      - {name: joined_at, data_type: timestamp, description: 가입 시각(KST)}
+      - {name: signup_week, data_type: date, description: 가입 주차(월요일 시작)}
+  - name: dim_account
+    description: 계좌 차원. 고객 1명이 여러 계좌를 가질 수 있으므로 고객 단위 지표는 customer_id로 집계한다.
+    meta: {subject_area: 계좌, grain: 계좌 1개, owner: data-analytics-engineering, refresh: 일 배치, classification: 개인신용정보(가명)}
+    columns:
+      - {name: account_id, data_type: varchar, description: 계좌번호(가명), constraints: [{type: not_null}], data_tests: [unique]}
+      - {name: customer_id, data_type: varchar, description: 고객번호}
+      - {name: account_type, data_type: varchar, description: "계좌 유형(BROKERAGE 종합위탁, ISA, PENSION 연금저축)"}
+      - {name: opened_at, data_type: timestamp, description: 계좌 개설 시각(KST)}
+      - {name: closed_date, data_type: date, description: 해지일}
+      - {name: is_first_account, data_type: boolean, description: 고객의 첫 개설 계좌 여부}
+  - name: dim_security
+    description: 종목 차원(SCD Type 2). 티커 변경 이력을 유효기간으로 관리하고 security_id는 변하지 않는다.
+    meta: {subject_area: 종목, grain: 종목 × 유효기간, owner: data-analytics-engineering, upstream_owner: financial-data-de, refresh: 일 배치}
+    columns:
+      - {name: security_id, data_type: varchar, description: 내부 종목 식별자(티커가 바뀌어도 유지), constraints: [{type: not_null}]}
+      - {name: symbol, data_type: varchar, description: 거래 시점 종목코드·티커}
+      - {name: isin, data_type: varchar, description: 국제증권식별번호}
+      - {name: security_name, data_type: varchar, description: 종목명}
+      - {name: market, data_type: varchar, description: "상장 시장(KOSPI, KOSDAQ, NASDAQ, NYSE)"}
+      - {name: currency, data_type: varchar, description: 거래 통화}
+      - {name: is_nxt_eligible, data_type: boolean, description: 넥스트레이드 거래 대상 여부}
+      - {name: valid_from, data_type: date, description: 유효 시작일(현지 거래일)}
+      - {name: valid_to, data_type: date, description: 유효 종료일}
+      - {name: is_current, data_type: boolean, description: 현재 유효 행 여부}
+  - name: fct_execution
+    description: >
+      체결 사실 테이블. 취소된 체결을 제외한 유효 체결만 담고, 현지 거래일·세션·원화 환산·결제일을 표준 규칙으로 계산한다.
+      거래대금·거래 고객 수 등 모든 거래 지표의 단일 기준 데이터(Single Source of Truth).
+    meta:
+      subject_area: 거래
+      grain: 유효 체결 1건
+      owner: data-analytics-engineering
+      refresh: 일 배치(미국장 마감 이후)
+      sla: 매 영업일 07:00 KST까지 전 영업일 국내·미국 체결 반영
+      classification: 개인신용정보(가명), 금융거래정보
+      rules:
+        - 체결 취소(exec_status=CANCEL)가 가리키는 원 체결과 취소 레코드를 함께 제외
+        - 거래일(trade_date)은 거래소 현지 날짜. 미국주식은 KST 체결 시각을 America/New_York으로 변환(서머타임 반영)
+        - 세션은 거래소·현지 시각·세션 적용 시작일로 판정(넥스트레이드 프리·애프터, KRX 애프터 포함)
+        - 원화 환산은 체결 시점 직전에 고시된 매매기준율
+        - 결제일은 시장 영업일 기준 국내 T+2, 미국 T+1
+    columns:
+      - {name: exec_id, data_type: varchar, description: 체결번호, constraints: [{type: not_null}], data_tests: [unique]}
+      - {name: order_id, data_type: varchar, description: 주문번호}
+      - {name: account_id, data_type: varchar, description: 계좌번호}
+      - {name: customer_id, data_type: varchar, description: 고객번호, data_tests: [not_null]}
+      - {name: is_internal, data_type: boolean, description: 내부 테스트 계정 체결 여부}
+      - {name: security_id, data_type: varchar, description: 내부 종목 식별자, data_tests: [not_null]}
+      - {name: symbol, data_type: varchar, description: 거래 시점 티커}
+      - {name: market, data_type: varchar, description: 상장 시장}
+      - {name: venue_cd, data_type: varchar, description: "체결 거래소(KRX, NXT, US)"}
+      - {name: session_cd, data_type: varchar, description: "거래 세션(PRE, REGULAR, AFTER)", data_tests: [not_null]}
+      - {name: trade_date, data_type: date, description: 거래소 현지 거래일}
+      - {name: executed_at_kst, data_type: timestamp, description: 체결 시각(KST)}
+      - {name: executed_at_local, data_type: timestamp, description: 체결 시각(거래소 현지)}
+      - {name: side, data_type: varchar, description: "매수(BUY)/매도(SELL)"}
+      - {name: qty, data_type: bigint, description: 체결 수량}
+      - {name: price, data_type: "decimal(18,4)", description: 체결 단가(거래 통화)}
+      - {name: currency, data_type: varchar, description: 거래 통화}
+      - {name: amount_local, data_type: "decimal(20,2)", description: 체결 금액(거래 통화) = 수량 × 단가}
+      - {name: fx_rate, data_type: "decimal(12,2)", description: 원화 환산 환율(체결 시점 직전 고시 매매기준율, 원화 거래는 1), data_tests: [not_null]}
+      - {name: amount_krw, data_type: "decimal(22,2)", description: 원화 환산 체결 금액}
+      - {name: settle_date, data_type: date, description: 결제일, data_tests: [not_null]}
+  - name: fct_cash_movement
+    description: 입출금·결제 사실 테이블. 순입금 부호(입금 +, 입금 정정 −, 출금 −, 결제 0)를 표준으로 정의.
+    meta: {subject_area: 자금, grain: 거래 1건, owner: data-analytics-engineering, refresh: 일 배치, classification: 금융거래정보}
+    columns:
+      - {name: txn_id, data_type: varchar, description: 거래번호, constraints: [{type: not_null}], data_tests: [unique]}
+      - {name: account_id, data_type: varchar, description: 계좌번호}
+      - {name: customer_id, data_type: varchar, description: 고객번호}
+      - {name: is_internal, data_type: boolean, description: 내부 테스트 계정 여부}
+      - {name: txn_type, data_type: varchar, description: "거래 유형(DEPOSIT, DEPOSIT_REVERSAL, WITHDRAWAL, BUY_SETTLEMENT, SELL_SETTLEMENT)"}
+      - {name: currency, data_type: varchar, description: 통화}
+      - {name: txn_at_kst, data_type: timestamp, description: 거래 시각(KST)}
+      - {name: base_date, data_type: date, description: 기준일(KST)}
+      - {name: amount, data_type: "decimal(18,2)", description: 거래 금액(양수)}
+      - {name: net_deposit_amount, data_type: "decimal(18,2)", description: 순입금 기여 금액}
+      - {name: ref_txn_id, data_type: varchar, description: 정정 대상 원 거래번호 또는 결제 대상 체결번호}
+  - name: fct_app_event
+    description: MTS 앱 행동 이벤트. event_id 기준 중복 제거, 발생 시각 기준 시간 귀속.
+    meta: {subject_area: 행동·그로스, grain: 이벤트 1건, owner: data-analytics-engineering, refresh: 시간 배치(최근 48시간 재처리), classification: 행태정보(가명)}
+    columns:
+      - {name: event_id, data_type: varchar, description: 이벤트 ID(클라이언트 생성), constraints: [{type: not_null}], data_tests: [unique]}
+      - {name: customer_id, data_type: varchar, description: 고객번호(로그인 이후)}
+      - {name: is_internal, data_type: boolean, description: 내부 테스트 계정 여부}
+      - {name: event_name, data_type: varchar, description: 이벤트명}
+      - {name: event_at_kst, data_type: timestamp, description: 이벤트 발생 시각(단말, KST)}
+      - {name: event_hour, data_type: timestamp, description: 발생 시각 기준 시간 버킷}
+      - {name: received_at_kst, data_type: timestamp, description: 서버 수신 시각}
+      - {name: arrival_delay_min, data_type: integer, description: 수신 지연(분)}
+      - {name: search_keyword, data_type: varchar, description: 검색어, data_tests: [no_pii_pattern]}
+      - {name: app_version, data_type: varchar, description: 앱 버전}
